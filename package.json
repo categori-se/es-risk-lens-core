@@ -1,0 +1,58 @@
+{
+  "name": "@categori/es-risk-lens-core",
+  "version": "0.2.0-preview.1",
+  "type": "module",
+  "description": "Environmental and social risk evidence, review, action planning and monitoring services.",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./lib/*": "./src/lib/*",
+    "./components/*": "./src/components/*",
+    "./server/*": "./server/*",
+    "./schemas/*": "./schemas/*",
+    "./vendor/*": "./vendor/*",
+    "./source/*": "./*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "src/",
+    "server/",
+    "schemas/",
+    "types/",
+    "vendor/",
+    "tests/",
+    "third-party/",
+    "SOURCE-MANIFEST.json",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "ACKNOWLEDGEMENTS.md",
+    "THIRD_PARTY.md",
+    "docs/"
+  ],
+  "scripts": {
+    "test": "node --test --test-isolation=none tests/*.test.mjs"
+  },
+  "dependencies": {
+    "exceljs": "4.4.0",
+    "jsdom": "23.2.0",
+    "lucide": "1.17.0"
+  },
+  "overrides": {
+    "exceljs": {
+      "uuid": "11.1.1"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/categori-se/es-risk-lens-core.git"
+  },
+  "bugs": {
+    "url": "https://github.com/categori-se/es-risk-lens-core/issues"
+  },
+  "homepage": "https://categori-se.github.io/es-risk-lens-core/"
+}

@@ -1,0 +1,1145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://esia.categori.se/schemas/account-policy.schema.json",
+  "title": "ESIA account ownership, tier, membership and contribution boundaries",
+  "$ref": "#/$defs/account",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,191}$"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "limit": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "account": {
+      "type": "object",
+      "properties": {
+        "policy_version": {
+          "const": 1
+        },
+        "account_id": {
+          "$ref": "#/$defs/id"
+        },
+        "workspace_id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "type": {
+          "enum": [
+            "personal",
+            "client_org",
+            "consulting_firm",
+            "organization"
+          ]
+        },
+        "account_kind": {
+          "enum": [
+            "private",
+            "team",
+            "pro",
+            "enterprise",
+            "client"
+          ]
+        },
+        "capability_tier": {
+          "enum": [
+            "community",
+            "team",
+            "pro",
+            "enterprise",
+            "client"
+          ]
+        },
+        "billing_plan": {
+          "enum": [
+            "community",
+            "team",
+            "pro",
+            "enterprise",
+            "client"
+          ]
+        },
+        "owner_user_id": {
+          "$ref": "#/$defs/id"
+        },
+        "created_by": {
+          "$ref": "#/$defs/id"
+        },
+        "created_from_account_id": {
+          "$ref": "#/$defs/id"
+        },
+        "status": {
+          "enum": [
+            "active",
+            "suspended",
+            "archived"
+          ]
+        },
+        "billing_mode": {
+          "enum": [
+            "self",
+            "contributor"
+          ]
+        },
+        "client_state": {
+          "const": "holding"
+        }
+      },
+      "required": [
+        "policy_version",
+        "account_id",
+        "workspace_id",
+        "name",
+        "type",
+        "account_kind",
+        "capability_tier",
+        "billing_plan",
+        "owner_user_id",
+        "created_by",
+        "status",
+        "billing_mode"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "account_kind": {
+                "const": "private"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "capability_tier": {
+                "enum": [
+                  "community",
+                  "team",
+                  "pro",
+                  "enterprise"
+                ]
+              },
+              "billing_plan": {
+                "enum": [
+                  "community",
+                  "team",
+                  "pro",
+                  "enterprise"
+                ]
+              },
+              "type": {
+                "const": "personal"
+              },
+              "billing_mode": {
+                "const": "self"
+              }
+            },
+            "not": {
+              "required": [
+                "client_state"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "account_kind": {
+                "const": "team"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "capability_tier": {
+                "enum": [
+                  "team"
+                ]
+              },
+              "billing_plan": {
+                "enum": [
+                  "team"
+                ]
+              },
+              "type": {
+                "enum": [
+                  "client_org",
+                  "consulting_firm",
+                  "organization"
+                ]
+              },
+              "billing_mode": {
+                "const": "self"
+              }
+            },
+            "not": {
+              "required": [
+                "client_state"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "account_kind": {
+                "const": "pro"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "capability_tier": {
+                "enum": [
+                  "pro"
+                ]
+              },
+              "billing_plan": {
+                "enum": [
+                  "pro"
+                ]
+              },
+              "type": {
+                "enum": [
+                  "client_org",
+                  "consulting_firm",
+                  "organization"
+                ]
+              },
+              "billing_mode": {
+                "const": "self"
+              }
+            },
+            "not": {
+              "required": [
+                "client_state"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "account_kind": {
+                "const": "enterprise"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "capability_tier": {
+                "enum": [
+                  "enterprise"
+                ]
+              },
+              "billing_plan": {
+                "enum": [
+                  "enterprise"
+                ]
+              },
+              "type": {
+                "enum": [
+                  "client_org",
+                  "consulting_firm",
+                  "organization"
+                ]
+              },
+              "billing_mode": {
+                "const": "self"
+              }
+            },
+            "not": {
+              "required": [
+                "client_state"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "account_kind": {
+                "const": "client"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "capability_tier": {
+                "enum": [
+                  "client"
+                ]
+              },
+              "billing_plan": {
+                "enum": [
+                  "client"
+                ]
+              },
+              "type": {
+                "enum": [
+                  "client_org",
+                  "consulting_firm",
+                  "organization"
+                ]
+              },
+              "billing_mode": {
+                "const": "contributor"
+              },
+              "client_state": {
+                "const": "holding"
+              }
+            },
+            "required": [
+              "created_from_account_id",
+              "client_state"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "capability_tier": {
+                "const": "community"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "billing_plan": {
+                "const": "community"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "capability_tier": {
+                "const": "team"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "billing_plan": {
+                "const": "team"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "capability_tier": {
+                "const": "pro"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "billing_plan": {
+                "const": "pro"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "capability_tier": {
+                "const": "enterprise"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "billing_plan": {
+                "const": "enterprise"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "capability_tier": {
+                "const": "client"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "billing_plan": {
+                "const": "client"
+              }
+            }
+          }
+        }
+      ],
+      "$comment": "The runtime additionally checks exact owner User, account/workspace custody, billing-plan equality and accepted primary membership. A legacy profile without policy_version is not a versioned account."
+    },
+    "membership": {
+      "type": "object",
+      "properties": {
+        "membership_version": {
+          "const": 1
+        },
+        "account_id": {
+          "$ref": "#/$defs/id"
+        },
+        "user_id": {
+          "$ref": "#/$defs/id"
+        },
+        "role": {
+          "enum": [
+            "owner",
+            "co_owner",
+            "administrator",
+            "editor",
+            "viewer",
+            "member",
+            "account_admin"
+          ]
+        },
+        "status": {
+          "enum": [
+            "active",
+            "suspended",
+            "revoked"
+          ]
+        },
+        "accepted_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "invitation_id": {
+          "$ref": "#/$defs/id"
+        },
+        "not_before": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "expires_at": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "membership_version",
+        "account_id",
+        "user_id",
+        "role",
+        "status",
+        "accepted_at"
+      ],
+      "additionalProperties": false,
+      "$comment": "Only the exact primary User has owner role. Private Accounts cannot have co_owner. New/changed active roles require recipient acceptance and a matching security-workspace participation in one transaction."
+    },
+    "entitlement": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "account_id": {
+          "$ref": "#/$defs/id"
+        },
+        "workspace_id": {
+          "$ref": "#/$defs/id"
+        },
+        "status": {
+          "enum": [
+            "active",
+            "suspended"
+          ]
+        },
+        "plan": {
+          "enum": [
+            "community",
+            "team",
+            "pro",
+            "enterprise",
+            "client"
+          ]
+        },
+        "billing_mode": {
+          "enum": [
+            "self",
+            "contributor"
+          ]
+        },
+        "can_create_projects": {
+          "type": "boolean"
+        },
+        "can_invite_editors": {
+          "type": "boolean"
+        },
+        "can_create_client_accounts": {
+          "type": "boolean"
+        },
+        "storage_writes": {
+          "type": "boolean"
+        },
+        "max_private_projects": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/limit"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "monthly_compute_units": {
+          "$ref": "#/$defs/limit"
+        },
+        "storage_bytes": {
+          "$ref": "#/$defs/limit"
+        }
+      },
+      "required": [
+        "schema_version",
+        "account_id",
+        "workspace_id",
+        "status",
+        "plan",
+        "billing_mode",
+        "can_create_projects",
+        "can_invite_editors",
+        "can_create_client_accounts",
+        "storage_writes",
+        "max_private_projects",
+        "monthly_compute_units",
+        "storage_bytes"
+      ],
+      "additionalProperties": false,
+      "$comment": "Exact account/tier matching and upper bounds are enforced by assertAccountEntitlement. Capacity does not grant resource access. Client writes require atomic contributor metering and currently fail closed.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "plan": {
+                "const": "community"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "monthly_compute_units": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 80
+              },
+              "storage_bytes": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2000000000
+              },
+              "max_private_projects": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3
+              },
+              "can_invite_editors": {
+                "const": false
+              },
+              "billing_mode": {
+                "const": "self"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "plan": {
+                "const": "team"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "monthly_compute_units": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 600
+              },
+              "storage_bytes": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 50000000000
+              },
+              "max_private_projects": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 25
+              },
+              "billing_mode": {
+                "const": "self"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "plan": {
+                "const": "pro"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "monthly_compute_units": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 600
+              },
+              "storage_bytes": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 50000000000
+              },
+              "max_private_projects": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 25
+              },
+              "billing_mode": {
+                "const": "self"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "plan": {
+                "const": "enterprise"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "monthly_compute_units": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5000
+              },
+              "storage_bytes": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 500000000000
+              },
+              "billing_mode": {
+                "const": "self"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "plan": {
+                "const": "client"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "monthly_compute_units": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 0
+              },
+              "storage_bytes": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 0
+              },
+              "billing_mode": {
+                "const": "contributor"
+              },
+              "storage_writes": {
+                "const": false
+              },
+              "can_create_projects": {
+                "const": false
+              },
+              "can_create_client_accounts": {
+                "const": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "provisioning_authorization": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "object_type": {
+          "const": "account_provisioning_authorization"
+        },
+        "authorization_id": {
+          "$ref": "#/$defs/id"
+        },
+        "issued_by": {
+          "$ref": "#/$defs/id"
+        },
+        "user_id": {
+          "$ref": "#/$defs/id"
+        },
+        "source_account_id": {
+          "$ref": "#/$defs/id"
+        },
+        "account_id": {
+          "$ref": "#/$defs/id"
+        },
+        "workspace_id": {
+          "$ref": "#/$defs/id"
+        },
+        "account_kind": {
+          "enum": [
+            "team",
+            "pro",
+            "enterprise",
+            "client"
+          ]
+        },
+        "capability_tier": {
+          "enum": [
+            "community",
+            "team",
+            "pro",
+            "enterprise",
+            "client"
+          ]
+        },
+        "status": {
+          "enum": [
+            "approved",
+            "consumed",
+            "revoked"
+          ]
+        },
+        "expires_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "consumed_at": {
+          "$ref": "#/$defs/timestamp"
+        }
+      },
+      "required": [
+        "schema_version",
+        "object_type",
+        "authorization_id",
+        "issued_by",
+        "user_id",
+        "source_account_id",
+        "account_id",
+        "workspace_id",
+        "account_kind",
+        "capability_tier",
+        "status",
+        "expires_at"
+      ],
+      "additionalProperties": false,
+      "$comment": "Issued only by the trusted provisioning/operator path after account storage binding and plan approval. No browser endpoint issues these. Consumption is one-use and atomic with the new account and workspace."
+    },
+    "allowances": {
+      "type": "object",
+      "properties": {
+        "projects": {
+          "$ref": "#/$defs/limit"
+        },
+        "storage_bytes": {
+          "$ref": "#/$defs/limit"
+        },
+        "compute_units": {
+          "$ref": "#/$defs/limit"
+        }
+      },
+      "required": [
+        "projects",
+        "storage_bytes",
+        "compute_units"
+      ],
+      "additionalProperties": false
+    },
+    "contribution": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "contribution_id": {
+          "$ref": "#/$defs/id"
+        },
+        "client_account_id": {
+          "$ref": "#/$defs/id"
+        },
+        "contributor_account_id": {
+          "$ref": "#/$defs/id"
+        },
+        "status": {
+          "enum": [
+            "proposed",
+            "accepted",
+            "revoked",
+            "expired"
+          ]
+        },
+        "authorized_by": {
+          "$ref": "#/$defs/id"
+        },
+        "accepted_by": {
+          "$ref": "#/$defs/id"
+        },
+        "spender_user_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "expires_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "allowances": {
+          "$ref": "#/$defs/allowances"
+        }
+      },
+      "required": [
+        "schema_version",
+        "contribution_id",
+        "client_account_id",
+        "contributor_account_id",
+        "status",
+        "authorized_by",
+        "accepted_by",
+        "spender_user_ids",
+        "expires_at",
+        "allowances"
+      ],
+      "additionalProperties": false,
+      "$comment": "Contract only. Runtime spending must recheck both controllers, current membership, payer entitlement and remaining allowance atomically. Funding never grants resource access. Team/Client Accounts cannot be contributor sources under the current model."
+    },
+    "usage_reservation": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "charge_id": {
+          "$ref": "#/$defs/id"
+        },
+        "request_id": {
+          "$ref": "#/$defs/id"
+        },
+        "client_account_id": {
+          "$ref": "#/$defs/id"
+        },
+        "contributor_account_id": {
+          "$ref": "#/$defs/id"
+        },
+        "contribution_id": {
+          "$ref": "#/$defs/id"
+        },
+        "actor_user_id": {
+          "$ref": "#/$defs/id"
+        },
+        "operation": {
+          "enum": [
+            "create_project",
+            "create_notebook",
+            "write_original",
+            "compute"
+          ]
+        },
+        "resource_id": {
+          "$ref": "#/$defs/id"
+        },
+        "status": {
+          "enum": [
+            "reserved",
+            "committed",
+            "released"
+          ]
+        },
+        "units": {
+          "$ref": "#/$defs/allowances"
+        },
+        "entitlement_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "contribution_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "created_at": {
+          "$ref": "#/$defs/timestamp"
+        }
+      },
+      "required": [
+        "schema_version",
+        "charge_id",
+        "request_id",
+        "client_account_id",
+        "contributor_account_id",
+        "contribution_id",
+        "actor_user_id",
+        "operation",
+        "resource_id",
+        "status",
+        "units",
+        "entitlement_revision",
+        "contribution_revision",
+        "created_at"
+      ],
+      "additionalProperties": false,
+      "$comment": "Contract only: reserve/commit/release and idempotency must share the resource mutation transaction. Actual storage bytes/provider compute come from verified execution, not browser estimates. No hosted spending adapter is currently configured."
+    },
+    "client_transfer": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "transfer_id": {
+          "$ref": "#/$defs/id"
+        },
+        "client_account_id": {
+          "$ref": "#/$defs/id"
+        },
+        "from_owner_user_id": {
+          "$ref": "#/$defs/id"
+        },
+        "to_owner_user_id": {
+          "$ref": "#/$defs/id"
+        },
+        "account_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "status": {
+          "enum": [
+            "proposed",
+            "accepted",
+            "committed",
+            "revoked",
+            "expired"
+          ]
+        },
+        "accepted_by": {
+          "$ref": "#/$defs/id"
+        },
+        "target_kind": {
+          "enum": [
+            "team",
+            "pro",
+            "enterprise"
+          ]
+        },
+        "target_tier": {
+          "enum": [
+            "team",
+            "pro",
+            "enterprise"
+          ]
+        },
+        "expires_at": {
+          "$ref": "#/$defs/timestamp"
+        }
+      },
+      "required": [
+        "schema_version",
+        "transfer_id",
+        "client_account_id",
+        "from_owner_user_id",
+        "to_owner_user_id",
+        "account_revision",
+        "status",
+        "accepted_by",
+        "target_kind",
+        "target_tier",
+        "expires_at"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "target_kind": {
+                "const": "team"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "target_tier": {
+                "const": "team"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "target_kind": {
+                "const": "pro"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "target_tier": {
+                "const": "pro"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "target_kind": {
+                "const": "enterprise"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "target_tier": {
+                "const": "enterprise"
+              }
+            }
+          }
+        }
+      ],
+      "$comment": "Contract only. Execution also requires current exact incoming private owner, fresh approved destination entitlement, settled/reconciled funding and CAS over all affected account/member/workspace records. Preserve account/resource IDs, original source custody and resource ACLs; do not transfer content by changing a label."
+    },
+    "membership_invitation": {
+      "type": "object",
+      "properties": {
+        "object_type": {
+          "const": "account_membership_invitation"
+        },
+        "invitation_id": {
+          "$ref": "#/$defs/id"
+        },
+        "account_id": {
+          "$ref": "#/$defs/id"
+        },
+        "workspace_id": {
+          "$ref": "#/$defs/id"
+        },
+        "account_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "recipient_user_id": {
+          "$ref": "#/$defs/id"
+        },
+        "role": {
+          "enum": [
+            "co_owner",
+            "administrator",
+            "editor",
+            "viewer",
+            "member"
+          ]
+        },
+        "member_revision": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "participation_revision": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "created_by": {
+          "$ref": "#/$defs/id"
+        },
+        "created_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "expires_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "accepted",
+            "revoked",
+            "expired"
+          ]
+        },
+        "token_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "accepted_by": {
+          "$ref": "#/$defs/id"
+        },
+        "accepted_at": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "revoked_by": {
+          "$ref": "#/$defs/id"
+        },
+        "revoked_at": {
+          "$ref": "#/$defs/timestamp"
+        }
+      },
+      "required": [
+        "object_type",
+        "invitation_id",
+        "account_id",
+        "workspace_id",
+        "account_revision",
+        "recipient_user_id",
+        "role",
+        "member_revision",
+        "participation_revision",
+        "created_by",
+        "created_at",
+        "expires_at",
+        "status",
+        "token_sha256"
+      ],
+      "additionalProperties": false,
+      "$comment": "Tokens are returned once; only the digest is stored. Pending acceptance expiry does not become accepted membership expiry. Current inviter and recipient authority plus previous member/participation revisions are checked at acceptance."
+    }
+  }
+}

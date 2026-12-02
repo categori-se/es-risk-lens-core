@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://esia.categori.se/schemas/document-attributes-v1.json",
+  "title": "Document discovery attributes",
+  "description": "Independent discovery facets. Known labels normalize to stable IDs; custom labels remain supported. Assignments confer no ownership, rights, independence certification or policy applicability.",
+  "type": "object",
+  "required": [
+    "schemaVersion"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "documentTypes": {
+      "title": "Document purposes",
+      "type": "array",
+      "maxItems": 30,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 160
+      },
+      "examples": [
+        [
+          "esia",
+          "eia",
+          "iee"
+        ]
+      ]
+    },
+    "authorRoles": {
+      "title": "Author roles",
+      "type": "array",
+      "maxItems": 30,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 160
+      },
+      "examples": [
+        [
+          "client_operator",
+          "lender",
+          "independent_consultant"
+        ]
+      ]
+    },
+    "monitoringRoles": {
+      "title": "Monitoring roles",
+      "type": "array",
+      "maxItems": 30,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 160
+      },
+      "examples": [
+        [
+          "client",
+          "lender",
+          "independent"
+        ]
+      ]
+    },
+    "managementPlans": {
+      "title": "Management plans and frameworks",
+      "type": "array",
+      "maxItems": 30,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 160
+      },
+      "examples": [
+        [
+          "indigenous_plan",
+          "indigenous_framework",
+          "resettlement_plan"
+        ]
+      ]
+    },
+    "themes": {
+      "title": "Themes",
+      "type": "array",
+      "maxItems": 30,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 160
+      },
+      "examples": [
+        [
+          "assessment",
+          "labor",
+          "land"
+        ]
+      ]
+    },
+    "countries": {
+      "title": "Countries",
+      "type": "array",
+      "maxItems": 30,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 160
+      }
+    },
+    "regions": {
+      "title": "Regions",
+      "type": "array",
+      "maxItems": 30,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 160
+      }
+    },
+    "sectors": {
+      "title": "Sectors",
+      "type": "array",
+      "maxItems": 30,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 160
+      }
+    },
+    "lifecycleStages": {
+      "title": "Lifecycle stages",
+      "type": "array",
+      "maxItems": 30,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 160
+      }
+    }
+  }
+}

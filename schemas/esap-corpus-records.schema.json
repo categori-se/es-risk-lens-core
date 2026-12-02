@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:esia:corpus:canonical-projection:1",
+  "title": "ESIA corpus canonical record projections",
+  "description": "Additive projections of existing authorized account/project/source/policy identities. Validation is not professional acceptance. Proposals cannot confer review, rights or qualification.",
+  "oneOf": [
+    {"$ref": "#/$defs/evidenceUnit"},
+    {"$ref": "#/$defs/metadataClaim"},
+    {"$ref": "#/$defs/actionPlan"},
+    {"$ref": "#/$defs/actionRow"},
+    {"$ref": "#/$defs/atomicAction"},
+    {"$ref": "#/$defs/derivative"},
+    {"$ref": "#/$defs/pairSnapshot"},
+    {"$ref": "#/$defs/policyLink"}
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "identity": {"type": "string", "minLength": 1, "maxLength": 500},
+    "base": {
+      "type": "object",
+      "required": ["format", "schemaVersion", "recordType", "id", "accountId", "reviewState"],
+      "properties": {
+        "format": {"const": "esia-corpus-record"}, "schemaVersion": {"const": 1},
+        "id": {"$ref": "#/$defs/identity"}, "accountId": {"$ref": "#/$defs/identity"},
+        "candidateId": {"type": ["string", "null"]}, "projectId": {"type": ["string", "null"]},
+        "engagementId": {"type": ["string", "null"]}, "familyId": {"type": ["string", "null"]}, "episodeId": {"type": ["string", "null"]},
+        "reviewState": {"enum": ["needs_review", "reviewed", "adjudicated", "rejected"]}, "synthetic": {"type": "boolean"}
+      }
+    },
+    "citation": {
+      "type": "object", "required": ["sourceVersionId", "sourceSha256", "derivativeSha256", "page", "locator", "quote", "quoteSha256"],
+      "properties": {
+        "sourceVersionId": {"$ref": "#/$defs/identity"}, "sourceSha256": {"$ref": "#/$defs/sha256"},
+        "derivativeSha256": {"$ref": "#/$defs/sha256"}, "page": {"type": ["integer", "null"], "minimum": 1},
+        "quote": {"type": "string"}, "quoteSha256": {"$ref": "#/$defs/sha256"},
+        "locator": {"type": "object", "required": ["kind", "offsets"], "properties": {
+          "kind": {"enum": ["pdf", "html", "text"]}, "physicalPage": {"type": ["integer", "null"], "minimum": 1},
+          "printedPage": {"type": ["string", "null"]}, "section": {"type": ["string", "null"]},
+          "offsets": {"type": "object", "required": ["start", "end", "basis"], "properties": {
+            "start": {"type": "integer", "minimum": 0}, "end": {"type": "integer", "minimum": 0},
+            "basis": {"const": "extracted_text_utf16_code_units"}
+          }}
+        }}
+      }
+    },
+    "evidenceUnit": {
+      "allOf": [{"$ref": "#/$defs/base"}], "type": "object",
+      "required": ["sourceVersionId", "sourceSha256", "derivativeSha256", "text", "roles", "citation", "permissions"],
+      "properties": {"recordType": {"const": "evidence_unit"}, "sourceSha256": {"$ref": "#/$defs/sha256"},
+        "derivativeSha256": {"$ref": "#/$defs/sha256"}, "text": {"type": "string", "maxLength": 2000},
+        "roles": {"type": "array", "minItems": 1, "items": {"type": "string"}}, "citation": {"$ref": "#/$defs/citation"}, "permissions": {"type": "object"}}
+    },
+    "metadataClaim": {
+      "allOf": [{"$ref": "#/$defs/base"}], "type": "object",
+      "required": ["fieldPath", "rawValue", "normalizedValue", "citations", "extractionMethod"],
+      "properties": {"recordType": {"const": "metadata_claim"}, "fieldPath": {"type": "string"}, "rawValue": {"type": "string"},
+        "citations": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/citation"}}}
+    },
+    "actionPlan": {
+      "allOf": [{"$ref": "#/$defs/base"}], "type": "object", "required": ["sourceVersionId", "sourceSha256", "rowIds", "appraisalVersionStatus"],
+      "properties": {"recordType": {"const": "action_plan_edition"}, "sourceSha256": {"$ref": "#/$defs/sha256"},
+        "rowIds": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/identity"}},
+        "appraisalVersionStatus": {"enum": ["unresolved", "original_verified", "later_supervision", "amendment", "current_only"]}}
+    },
+    "actionRow": {
+      "allOf": [{"$ref": "#/$defs/base"}], "type": "object",
+      "required": ["planId", "sourceVersionId", "sourceSha256", "layer", "originalText", "originalRowNumber", "contractualStatus", "citations", "timingOriginal", "normalizedDeadline"],
+      "properties": {"recordType": {"const": "action_row"}, "layer": {"const": "historical_lender_action"},
+        "sourceSha256": {"$ref": "#/$defs/sha256"}, "planId": {"$ref": "#/$defs/identity"},
+        "originalText": {"type": "string", "minLength": 1, "maxLength": 32000}, "originalRowNumber": {"type": "string"},
+        "contractualStatus": {"enum": ["not_disclosed", "uncertain", "incorporation_verified", "draft"]},
+        "timingOriginal": {"type": ["string", "null"]}, "normalizedDeadline": {"type": ["string", "null"]},
+        "citations": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/citation"}}}
+    },
+    "atomicAction": {
+      "allOf": [{"$ref": "#/$defs/base"}], "type": "object", "required": ["parentRowId", "planId", "layer", "order", "originalText", "originalOffsets", "splitBasis"],
+      "properties": {"recordType": {"const": "atomic_action"}, "layer": {"const": "historical_lender_action"},
+        "parentRowId": {"$ref": "#/$defs/identity"}, "planId": {"$ref": "#/$defs/identity"}, "order": {"type": "integer", "minimum": 0},
+        "originalOffsets": {"type": "object", "required": ["start", "end", "basis"], "properties": {"start": {"type": "integer", "minimum": 0},
+          "end": {"type": "integer", "minimum": 1}, "basis": {"const": "parent_row_utf16_code_units"}}}}
+    },
+    "derivative": {
+      "allOf": [{"$ref": "#/$defs/base"}], "type": "object", "required": ["sourceVersionId", "sourceSha256", "sha256", "method", "parserVersion", "pages"],
+      "properties": {"recordType": {"const": "extraction_derivative"}, "sourceSha256": {"$ref": "#/$defs/sha256"}, "sha256": {"$ref": "#/$defs/sha256"},
+        "pages": {"type": "array", "minItems": 1, "maxItems": 200, "items": {"type": "object", "required": ["page", "text"], "properties": {
+          "page": {"type": "integer", "minimum": 1}, "text": {"type": "string", "maxLength": 256000}}}}}
+    },
+    "pairSnapshot": {
+      "type": "object", "required": ["format", "schemaVersion", "id", "accountId", "familyId", "episodeId", "task", "availability", "cutoff", "inputIds", "targetIds", "inputHashes", "targetHashes", "exclusions", "membershipSha256", "status", "frozen"],
+      "properties": {"format": {"const": "esia-corpus-pair-snapshot"}, "schemaVersion": {"const": 1},
+        "task": {"enum": ["appraisal", "monitoring", "recommendation"]},
+        "availability": {"enum": ["lender_reconstruction", "public_information", "current_assignment"]},
+        "membershipSha256": {"$ref": "#/$defs/sha256"}, "status": {"enum": ["eligible", "blocked"]}, "frozen": {"const": true}}
+    },
+    "policyLink": {
+      "type": "object", "required": ["format", "schemaVersion", "id", "accountId", "actionId", "frameworkId", "edition", "criterionId", "sourceSha256", "sourcePackSha256", "qualificationStatus", "mappingStatus"],
+      "properties": {"format": {"const": "esia-corpus-policy-link"}, "schemaVersion": {"const": 1},
+        "sourceSha256": {"$ref": "#/$defs/sha256"}, "sourcePackSha256": {"$ref": "#/$defs/sha256"},
+        "qualificationStatus": {"enum": ["qualified", "unqualified"]}, "mappingStatus": {"enum": ["proposed", "reviewed", "rejected"]}}
+    }
+  }
+}

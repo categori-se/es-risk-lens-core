@@ -1,0 +1,2 @@
+export const sourceProvenanceCoverage = Object.freeze({schemaVersion:1,compiledAt:null,records:0,captured:0,hashRecordedWithoutCaptureTime:0,metadataMissing:0,redistributionPermissionVerified:0,collections:[],materials:[],excludedUnsafeReferenceMaterials:[],limitations:["No retained capture registry is distributed. Import source metadata and documents you have permission to use."]});
+export const sourceProvenanceRecords = [];

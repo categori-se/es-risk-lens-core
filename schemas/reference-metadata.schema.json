@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://esia.categori.se/schemas/reference-metadata.schema.json",
+  "title": "Descriptive reference matching metadata",
+  "description": "Source group and recorded jurisdiction/framework edition context. Independent of confidentiality, source permissions, account authority and reviewed project applicability. Optional on legacy records.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "sourceCategory": {
+      "enum": [
+        "lender_policy_standard",
+        "country_law",
+        "international_law_jurisprudence",
+        "good_practice",
+        "private_guidance_standard",
+        "academic",
+        "other"
+      ]
+    },
+    "jurisdictions": {
+      "type": "array",
+      "maxItems": 30,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100,
+        "pattern": "^[^\\x00-\\x1f\\x7f@<>:/\\\\?=]+$"
+      }
+    },
+    "geographicScope": {
+      "enum": [
+        "global",
+        "jurisdiction_specific",
+        "not_recorded"
+      ]
+    },
+    "frameworkReferences": {
+      "type": "array",
+      "maxItems": 100,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "frameworkId"
+        ],
+        "properties": {
+          "frameworkId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 192,
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+          },
+          "edition": {
+            "type": "string",
+            "maxLength": 500,
+            "pattern": "^[^\\x00-\\x1f\\x7f]*$"
+          },
+          "standardIds": {
+            "type": "array",
+            "maxItems": 100,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 192,
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"
+            }
+          }
+        }
+      }
+    },
+    "effectiveFrom": {
+      "anyOf": [
+        {
+          "const": ""
+        },
+        {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      ]
+    },
+    "effectiveTo": {
+      "anyOf": [
+        {
+          "const": ""
+        },
+        {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      ]
+    },
+    "classificationBasis": {
+      "enum": [
+        "catalogue_metadata",
+        "human_recorded",
+        "not_recorded"
+      ]
+    },
+    "publisherKind": {
+      "enum": [
+        "lender",
+        "government",
+        "intergovernmental",
+        "court",
+        "standards_body",
+        "academic",
+        "other",
+        "not_recorded"
+      ]
+    }
+  }
+}

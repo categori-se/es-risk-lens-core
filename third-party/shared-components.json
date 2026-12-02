@@ -1,0 +1,424 @@
+{
+  "schemaVersion": 1,
+  "scope": "Exact embedded component files and retained attribution; draft PR references are not public releases.",
+  "components": [
+    {
+      "name": "@categori/app-auth-client",
+      "version": "0.1.0-alpha.6",
+      "license": "Apache-2.0",
+      "sourceTreeSha256": "71473592213d5617d2f5f1d87e04505a0682cf510308858d1d61bd168401d2c9",
+      "sourceTreeDigestContract": "sorted-relative-path-sha256-pretty-json-lf-v1",
+      "retainedNotices": [
+        {
+          "path": "LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "path": "NOTICE",
+          "sha256": "ad92e2180457a6ae2c7ce9235831a24e6f264fe4b82f38281b7dcb6d4acd8942"
+        }
+      ],
+      "reference": {
+        "upstream": "https://github.com/categori-se/app-auth-client",
+        "referenceKind": "draft_pull_request",
+        "url": "https://github.com/categori-se/app-auth-client/pull/2",
+        "commit": "d05d75e707abfb91431432624df4cedacb43f93f",
+        "publicTagOrRegistryReleaseClaimed": false
+      },
+      "localImportOrCompositionTransformsMayApply": true,
+      "actualDistributedFiles": [
+        {
+          "path": "LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "path": "NOTICE",
+          "sha256": "ad92e2180457a6ae2c7ce9235831a24e6f264fe4b82f38281b7dcb6d4acd8942"
+        },
+        {
+          "path": "package.json",
+          "sha256": "1de3de4900d7f683821b50645bd315439d2876aee67c438f79c902b3871b90d1"
+        },
+        {
+          "path": "README.md",
+          "sha256": "d240d3dcb5f47f9d1e7e6b18bede07ca5a72117d498d786fce01db989d61eec9"
+        },
+        {
+          "path": "src/index.js",
+          "sha256": "6f16bb65c4a7e01e2a6a3158bde4198fbd39ef311b668f016aec7473995f3342"
+        }
+      ]
+    },
+    {
+      "name": "@categori/app-connections-streams",
+      "version": "0.1.0-alpha.3",
+      "license": "Apache-2.0",
+      "sourceTreeSha256": "f32129bd6bec83038f4b1c8519f2c70d8ab5311f98a43762a1996d13f7fc9ba5",
+      "sourceTreeDigestContract": "sorted-relative-path-sha256-pretty-json-lf-v1",
+      "retainedNotices": [
+        {
+          "path": "LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "path": "NOTICE",
+          "sha256": "ad92e2180457a6ae2c7ce9235831a24e6f264fe4b82f38281b7dcb6d4acd8942"
+        }
+      ],
+      "reference": {
+        "upstream": "https://github.com/categori-se/app-connections",
+        "referenceKind": "retained_licensed_source",
+        "exactPublicTreeMatchClaimed": false
+      },
+      "localImportOrCompositionTransformsMayApply": true,
+      "actualDistributedFiles": [
+        {
+          "path": "download.mjs",
+          "sha256": "d67253efbb07787a2606787be0047154b90befbf7eb934c875afb0fd9e012aac"
+        },
+        {
+          "path": "index.mjs",
+          "sha256": "e635fb144e9c32d9d706ac8c6c6a5285aee32567310b7df939627c7e00aeafce"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "path": "NOTICE",
+          "sha256": "ad92e2180457a6ae2c7ce9235831a24e6f264fe4b82f38281b7dcb6d4acd8942"
+        },
+        {
+          "path": "object-download.mjs",
+          "sha256": "0d3b1435ddfb86416e93148aaa973aad626bb3e7ca48359359f2db9c447454af"
+        },
+        {
+          "path": "package.json",
+          "sha256": "1d195e30cc7035303379396ea289f793b9ddd8d222a54aa6114401af21f45b13"
+        },
+        {
+          "path": "private-object.mjs",
+          "sha256": "23b240ede448b686380afa1756c8ee06135e26fc4a4d2b57eaf38fb4d4a73a24"
+        },
+        {
+          "path": "README.md",
+          "sha256": "d74df963258fc0f38650f039702c4ae4e8e24317c3b493b6f1845949ec8ba8d0"
+        }
+      ]
+    },
+    {
+      "name": "@categori/app-core",
+      "version": "0.1.0-alpha.1",
+      "license": "Apache-2.0",
+      "sourceTreeSha256": "4b62f92e434e47079a574639455b20fbcc3af7ede128c13ee4b27062297d6785",
+      "sourceTreeDigestContract": "sorted-relative-path-sha256-pretty-json-lf-v1",
+      "retainedNotices": [
+        {
+          "path": "LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "path": "NOTICE",
+          "sha256": "ad92e2180457a6ae2c7ce9235831a24e6f264fe4b82f38281b7dcb6d4acd8942"
+        }
+      ],
+      "reference": {
+        "upstream": "https://github.com/categori-se/app-core",
+        "referenceKind": "retained_licensed_source",
+        "exactPublicTreeMatchClaimed": false
+      },
+      "localImportOrCompositionTransformsMayApply": true,
+      "actualDistributedFiles": [
+        {
+          "path": "LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "path": "NOTICE",
+          "sha256": "ad92e2180457a6ae2c7ce9235831a24e6f264fe4b82f38281b7dcb6d4acd8942"
+        },
+        {
+          "path": "package.json",
+          "sha256": "e7b4fb0f0cabf8aa87c77e620dc4c239fb34012c29ba1b51702c4c44def7c3f7"
+        },
+        {
+          "path": "README.md",
+          "sha256": "96570fa1406acd59e85e09503fa00e35fe4e4135fef4660c2b61f2f627729680"
+        },
+        {
+          "path": "styles/theme.css",
+          "sha256": "fcd1b89af406bd37e66eedaa5baa2e773bb99fe35607457b87a1b10b76a4e38a"
+        }
+      ]
+    },
+    {
+      "name": "@categori/studio-contracts",
+      "version": "0.5.0",
+      "license": "Apache-2.0",
+      "sourceTreeSha256": "992820d765a6edc2fff2dddbc5f7e93830ce0e81accebfc708364c6bdd865797",
+      "sourceTreeDigestContract": "sorted-relative-path-sha256-pretty-json-lf-v1",
+      "retainedNotices": [
+        {
+          "path": "LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "path": "NOTICE",
+          "sha256": "524393ea39d10127757dc0b242b10b8762dbacb1c191ff7676bb0fe02c5411c3"
+        }
+      ],
+      "reference": {
+        "upstream": "https://github.com/categori-se/ai-studio-contracts",
+        "referenceKind": "retained_published_source",
+        "commit": "5c65bcd789d950b998ca16a957f4352c7c7de0b2",
+        "tag": "v0.5.0"
+      },
+      "localImportOrCompositionTransformsMayApply": true,
+      "actualDistributedFiles": [
+        {
+          "path": "CONTRIBUTING.md",
+          "sha256": "4f558bf22704f71b1a8210017cde82fa509bb6378f4ddabf361240b3d285461e"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "path": "NOTICE",
+          "sha256": "524393ea39d10127757dc0b242b10b8762dbacb1c191ff7676bb0fe02c5411c3"
+        },
+        {
+          "path": "package.json",
+          "sha256": "7d1a8d1fb2e4c11cf59237aeb29cb4913c7d0541acebcc03e2767cb1630e9824"
+        },
+        {
+          "path": "README.md",
+          "sha256": "13d9994670b94407d457773c623d68576c892378abf77c2666b71f00aeb15fa3"
+        },
+        {
+          "path": "schemas/document-evaluation-result.schema.json",
+          "sha256": "452667b46e13f855729ea9bfd66685ebaed6fc48d5371ee0901d42c1d537594b"
+        },
+        {
+          "path": "schemas/document-review-decision.schema.json",
+          "sha256": "366a706308a74eeac74a7c274b7e5a2be408a45bfe15a6095f82fb03bd85daf5"
+        },
+        {
+          "path": "schemas/document-set-manifest.schema.json",
+          "sha256": "215b3cee623bc00d8c288e1e538c3662f9d76ac94ea6f25ae3ad5eb9aa9d0c97"
+        },
+        {
+          "path": "schemas/evaluation-rubric.schema.json",
+          "sha256": "70b94bf2ea310b4dec6b9934c6b25d42e3575e7925f6d58709a7e3e474ea2717"
+        },
+        {
+          "path": "schemas/project-manifest.schema.json",
+          "sha256": "b8a2e51b645a14b5299ce299fe9bb7af3bb252a887b113f095991b6bbab317f9"
+        },
+        {
+          "path": "schemas/release-record-v2.schema.json",
+          "sha256": "2c53b6f49f02d0e890dd87ddedb4c62d552c32b322d532dff3f14062959561e4"
+        },
+        {
+          "path": "schemas/release-record.schema.json",
+          "sha256": "cb1b6cfa55e83c57f4ac016ae0b809975664041ce2ed3d37edc790d1b184f6ed"
+        },
+        {
+          "path": "schemas/workspace-manifest.schema.json",
+          "sha256": "50a7e3fc013d0b86c76619db23250b1335eb28cbf39662cf81b2206fcefadfd5"
+        },
+        {
+          "path": "SECURITY.md",
+          "sha256": "6d0fdb5c91f3378b14239c53f7736d08e100669267d695430efeb6a534d72aac"
+        },
+        {
+          "path": "SOURCE-MANIFEST.json",
+          "sha256": "e9b2e038ced6747218a47e6974d5beaec17632e11da778848acd8d5ca208f6fb"
+        },
+        {
+          "path": "src/applications.js",
+          "sha256": "79b82ad43ca90cfd480b4b0f4d85566f251c19d917c8970c66891ac6cd3d6b98"
+        },
+        {
+          "path": "src/document-evaluations.js",
+          "sha256": "2e3775db665b69561550535928d2cb609e47e694e0c36cd01e9934acf2639d90"
+        },
+        {
+          "path": "src/evaluations.js",
+          "sha256": "2c9165a03aff1c32403f2be87bedc5534e9761be0170c5d170bfcd1d5bdfd384"
+        },
+        {
+          "path": "src/gateway.js",
+          "sha256": "c6284ce34c962f756afc9845c7dfe94da9bb485af4a712ba1ba48507ee6f8678"
+        },
+        {
+          "path": "src/index.js",
+          "sha256": "3227a10ee3ffda79c591c6ef774a3425b70fcd233477244e4c2e7eec76f51581"
+        },
+        {
+          "path": "src/manifests.js",
+          "sha256": "4a39b86ce61faf49cfcc3ab4956a49f5e6234bb1c6531b9c829130ab46eca952"
+        },
+        {
+          "path": "src/otel-genai.js",
+          "sha256": "ecf02fe56df4d1786fad3968031869276b9838fc1f78b715b82713d3ec2c209b"
+        },
+        {
+          "path": "src/projects.js",
+          "sha256": "094d93cd96ddf01f1b8911c09bf590f93f853f590d2f95de57774d9a7f3695db"
+        },
+        {
+          "path": "src/releases.js",
+          "sha256": "9fab226f07d14c44b5140a5ba1a050faade12afdc510c594870e26025e45bc38"
+        }
+      ]
+    },
+    {
+      "name": "@categori/workspace-contracts",
+      "version": "0.1.0-alpha.11",
+      "license": "Apache-2.0",
+      "sourceTreeSha256": "bf72a54748e1945c2e715db5a2189f295c2bd8c618d5b6fdf8bca2a5642778c7",
+      "sourceTreeDigestContract": "sorted-relative-path-sha256-pretty-json-lf-v1",
+      "retainedNotices": [
+        {
+          "path": "LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "path": "NOTICE",
+          "sha256": "ad92e2180457a6ae2c7ce9235831a24e6f264fe4b82f38281b7dcb6d4acd8942"
+        }
+      ],
+      "reference": {
+        "upstream": "https://github.com/categori-se/app-workspace-contracts",
+        "referenceKind": "draft_pull_request",
+        "url": "https://github.com/categori-se/app-workspace-contracts/pull/5",
+        "commit": "d1eb87a0b71846d889663705138d0e3173922484",
+        "publicTagOrRegistryReleaseClaimed": false
+      },
+      "localImportOrCompositionTransformsMayApply": true,
+      "actualDistributedFiles": [
+        {
+          "path": "conformance/identity.json",
+          "sha256": "6122d0852443c3730d57d23e6ac355a2daefe75078e5bd6aed69b31b210ec4a2"
+        },
+        {
+          "path": "LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        },
+        {
+          "path": "NOTICE",
+          "sha256": "ad92e2180457a6ae2c7ce9235831a24e6f264fe4b82f38281b7dcb6d4acd8942"
+        },
+        {
+          "path": "package.json",
+          "sha256": "7223b3e790053b883750c3c3cfbb3840af7bd0134da6a050cf0226695c6d1b1b"
+        },
+        {
+          "path": "python/categori_workspace_contracts/__init__.py",
+          "sha256": "db693457b14629ba55368539b71f41214b8dec4c8f5755ada854f22b0e68cf3f"
+        },
+        {
+          "path": "python/categori_workspace_contracts/identity.py",
+          "sha256": "dcbdf2078fe7a3559b0e7c84b65b9846c18de070722457182e3e9038425b27bf"
+        },
+        {
+          "path": "README.md",
+          "sha256": "b0d73f88f91a3fe07cb554c4ac4db7776528fab646d7124e473d57690fdcd917"
+        },
+        {
+          "path": "schemas/business-context.schema.json",
+          "sha256": "3ddaa53896e7b7ca52fd001d21efca7d5817a8cfc5a2174ee4c679e4be0a1b9a"
+        },
+        {
+          "path": "schemas/collections.schema.json",
+          "sha256": "a22b734762fad43bfa5cd40c90e5f218a4127f3b6aadb33ebfb224616d0def3e"
+        },
+        {
+          "path": "schemas/documents.schema.json",
+          "sha256": "42008e7b4d8ba0dc84447d14e03cda997bc43b224b90c433a7dcf97ed98598cd"
+        },
+        {
+          "path": "schemas/identity.schema.json",
+          "sha256": "79b334d80d6d140ebb73371fe86abebe7537539180dbd79cd0476cb09d0ab24a"
+        },
+        {
+          "path": "schemas/interoperability.schema.json",
+          "sha256": "7e13cb26812337e64bd585026fe98b39fbe358c969e90901d6bb2a0abc948913"
+        },
+        {
+          "path": "schemas/releases.schema.json",
+          "sha256": "63a64629672e801a7328ce3a5fdc63f4fbaa288182d73345eaa07fd757dcd711"
+        },
+        {
+          "path": "schemas/workspace-contracts.schema.json",
+          "sha256": "76359bd5b17c5f8f0814a4dff405691fcfd9848b9a6a5e12bdf93f9260180a60"
+        },
+        {
+          "path": "src/business-context.js",
+          "sha256": "ac9652ee2b3610341599014b4f60d3904e11b9d308a74204306845aff16e0cc5"
+        },
+        {
+          "path": "src/collaboration.js",
+          "sha256": "a180ab513142d7c0a99f62105f80f267621e26a602d51338d9dabb1265f39a21"
+        },
+        {
+          "path": "src/collections.js",
+          "sha256": "8b12ab197d25f62bd072498e102ee9d209ce3aa680513fc8a920b3d94b4c065d"
+        },
+        {
+          "path": "src/demo.js",
+          "sha256": "10080fd870f73fe9fcd4ce3bb203deb9d135b25625c83b3379691e23c3295215"
+        },
+        {
+          "path": "src/documents.js",
+          "sha256": "43a8ea613eeb928a116c828cfad218577f5b375287b866a912a877ea613af304"
+        },
+        {
+          "path": "src/identity.js",
+          "sha256": "63adec9aff45ad8f9604e8d141ad950d9816d322cc273de1db6f4da578e7ff0b"
+        },
+        {
+          "path": "src/index.js",
+          "sha256": "cac2d1235e6e2f3724a10aef7ce64d1ba41914e461c06839ec3a09f3bdb49b04"
+        },
+        {
+          "path": "src/interoperability.js",
+          "sha256": "8278fdbd3032f89ed96896aaa654c2bd0a02add692b6bc425d6a874c9b07d822"
+        },
+        {
+          "path": "src/preservation.js",
+          "sha256": "9841646e91c07072ea690586eb9510e5e1eea1de577c9e135bf6a7f583db9dab"
+        },
+        {
+          "path": "src/publication.js",
+          "sha256": "663fb4c7840e8c91197d68541bcea32a6960228f99b526a2e6aab8327e6a89b3"
+        },
+        {
+          "path": "src/releases.js",
+          "sha256": "71ed6b8947b1c4afe5b8ef996043bde9c1d6a175dda634961b6e46ebb8047c4b"
+        },
+        {
+          "path": "src/repository.js",
+          "sha256": "d49a93eb7c8bff9df099e4df604d8f44a91996a3ff64c6ec32106151204b1128"
+        },
+        {
+          "path": "src/resource-pools.js",
+          "sha256": "3bb41f95737213de90136e8d265465ebf7e741f21681bf8c1e4942f49c55d205"
+        },
+        {
+          "path": "src/retained.js",
+          "sha256": "1889bbd9f8f582d5f1c10a18e60c3a57eae12dd71d8782ce0a91b8134ecf4b9f"
+        },
+        {
+          "path": "src/source-manifest.js",
+          "sha256": "713bbc09160d8adde7e91c749e3e14b198e0fd311dd4d99ee32c6fd72ad493ce"
+        },
+        {
+          "path": "src/working-state.js",
+          "sha256": "2985a309964a6b8e162f2750e3bc86826c37e71da9170d99a06fb1e7c1e1c8e3"
+        }
+      ]
+    }
+  ]
+}

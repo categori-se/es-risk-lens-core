@@ -1,0 +1,641 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://esia.categori.se/schemas/review-signoff-policy.schema.json",
+  "title": "Versioned organizational review and sign-off policy",
+  "description": "Legacy ordered and connected policies remain valid. Document review policies additionally bind named reviewer rosters, explicit all/any/quorum and rejection rules. Runtime validates references, dependency cycles, immutable submission/subject binding, append-order decisions, authorship, independence and current resource authorization. Titles and relationship edges never grant access.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/legacyPolicy"
+    },
+    {
+      "$ref": "#/$defs/connectedPolicy"
+    },
+    {
+      "$ref": "#/$defs/documentPolicy"
+    }
+  ],
+  "$defs": {
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "account",
+            "institution",
+            "team",
+            "engagement"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+        }
+      }
+    },
+    "organization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "kind"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "kind": {
+          "enum": [
+            "consultancy",
+            "institution",
+            "client",
+            "other"
+          ]
+        }
+      }
+    },
+    "legacyRole": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "rank"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "rank": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1000
+        }
+      }
+    },
+    "connectedRole": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "organizationId"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "rank": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "organizationId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+        }
+      }
+    },
+    "assignment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "userId",
+        "roleIds"
+      ],
+      "properties": {
+        "userId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "roleIds": {
+          "type": "array",
+          "maxItems": 30,
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+          }
+        }
+      }
+    },
+    "legacyStage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "roleIds",
+        "domainRole",
+        "required",
+        "minApprovals",
+        "distinctFromAuthor",
+        "distinctFromEarlierStages"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "roleIds": {
+          "type": "array",
+          "maxItems": 30,
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+          }
+        },
+        "domainRole": {
+          "enum": [
+            "reviewer",
+            "approver"
+          ]
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "minApprovals": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "distinctFromAuthor": {
+          "type": "boolean"
+        },
+        "distinctFromEarlierStages": {
+          "type": "boolean"
+        }
+      }
+    },
+    "connectedStage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "roleIds",
+        "domainRole",
+        "required",
+        "minApprovals",
+        "distinctFromAuthor",
+        "distinctFromEarlierStages",
+        "dependsOn"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "roleIds": {
+          "type": "array",
+          "maxItems": 30,
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+          }
+        },
+        "domainRole": {
+          "enum": [
+            "reviewer",
+            "approver"
+          ]
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "minApprovals": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "distinctFromAuthor": {
+          "type": "boolean"
+        },
+        "distinctFromEarlierStages": {
+          "type": "boolean"
+        },
+        "dependsOn": {
+          "type": "array",
+          "maxItems": 20,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+          }
+        }
+      }
+    },
+    "relationship": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "fromRoleId",
+        "toRoleId",
+        "kind"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+        },
+        "fromRoleId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+        },
+        "toRoleId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+        },
+        "kind": {
+          "enum": [
+            "reports_to",
+            "technical_reporting",
+            "contract_control",
+            "client_counterpart",
+            "collaborates_with"
+          ]
+        }
+      }
+    },
+    "legacyPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "format",
+        "schemaVersion",
+        "id",
+        "name",
+        "scope",
+        "roles",
+        "assignments",
+        "stages"
+      ],
+      "properties": {
+        "format": {
+          "const": "esia-review-signoff-policy"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "scope": {
+          "$ref": "#/$defs/scope"
+        },
+        "roles": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 30,
+          "items": {
+            "$ref": "#/$defs/legacyRole"
+          }
+        },
+        "assignments": {
+          "type": "array",
+          "maxItems": 500,
+          "items": {
+            "$ref": "#/$defs/assignment"
+          }
+        },
+        "stages": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "$ref": "#/$defs/legacyStage"
+          },
+          "contains": {
+            "properties": {
+              "required": {
+                "const": true
+              }
+            },
+            "required": [
+              "required"
+            ]
+          },
+          "minContains": 1
+        }
+      }
+    },
+    "connectedPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "format",
+        "schemaVersion",
+        "id",
+        "name",
+        "scope",
+        "roles",
+        "assignments",
+        "stages",
+        "organizations",
+        "relationships"
+      ],
+      "properties": {
+        "format": {
+          "const": "esia-review-signoff-policy"
+        },
+        "schemaVersion": {
+          "const": 2
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "scope": {
+          "$ref": "#/$defs/scope"
+        },
+        "roles": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 30,
+          "items": {
+            "$ref": "#/$defs/connectedRole"
+          }
+        },
+        "assignments": {
+          "type": "array",
+          "maxItems": 500,
+          "items": {
+            "$ref": "#/$defs/assignment"
+          }
+        },
+        "stages": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "$ref": "#/$defs/connectedStage"
+          },
+          "contains": {
+            "properties": {
+              "required": {
+                "const": true
+              }
+            },
+            "required": [
+              "required"
+            ]
+          },
+          "minContains": 1
+        },
+        "organizations": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "$ref": "#/$defs/organization"
+          }
+        },
+        "relationships": {
+          "type": "array",
+          "maxItems": 200,
+          "items": {
+            "$ref": "#/$defs/relationship"
+          }
+        }
+      }
+    },
+    "documentStage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "roleIds",
+        "domainRole",
+        "required",
+        "minApprovals",
+        "distinctFromAuthor",
+        "distinctFromEarlierStages",
+        "dependsOn",
+        "reviewerIds",
+        "approvalMode",
+        "rejectionRule"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "roleIds": {
+          "type": "array",
+          "maxItems": 30,
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+          }
+        },
+        "domainRole": {
+          "enum": [
+            "reviewer",
+            "approver"
+          ]
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "minApprovals": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "distinctFromAuthor": {
+          "type": "boolean"
+        },
+        "distinctFromEarlierStages": {
+          "type": "boolean"
+        },
+        "dependsOn": {
+          "type": "array",
+          "maxItems": 20,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+          }
+        },
+        "reviewerIds": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 500,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+          }
+        },
+        "approvalMode": {
+          "enum": [
+            "all",
+            "any",
+            "quorum"
+          ]
+        },
+        "rejectionRule": {
+          "enum": [
+            "any",
+            "impossible"
+          ]
+        }
+      }
+    },
+    "documentPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "format",
+        "schemaVersion",
+        "id",
+        "name",
+        "scope",
+        "roles",
+        "assignments",
+        "stages",
+        "organizations",
+        "relationships"
+      ],
+      "properties": {
+        "format": {
+          "const": "esia-review-signoff-policy"
+        },
+        "schemaVersion": {
+          "const": 3
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]{0,159}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "scope": {
+          "$ref": "#/$defs/scope"
+        },
+        "roles": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 30,
+          "items": {
+            "$ref": "#/$defs/connectedRole"
+          }
+        },
+        "assignments": {
+          "type": "array",
+          "maxItems": 500,
+          "items": {
+            "$ref": "#/$defs/assignment"
+          }
+        },
+        "stages": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "$ref": "#/$defs/documentStage"
+          },
+          "contains": {
+            "properties": {
+              "required": {
+                "const": true
+              }
+            },
+            "required": [
+              "required"
+            ]
+          },
+          "minContains": 1
+        },
+        "organizations": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "items": {
+            "$ref": "#/$defs/organization"
+          }
+        },
+        "relationships": {
+          "type": "array",
+          "maxItems": 200,
+          "items": {
+            "$ref": "#/$defs/relationship"
+          }
+        }
+      }
+    }
+  }
+}

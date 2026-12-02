@@ -1,0 +1,18 @@
+// A template is a versioned interface into shared records. Bibliographic detail
+// remains in the owning library; a source relationship grants no access.
+import {engagementReportTemplates} from './engagement-report-templates.js';
+import {sourceAuthorityLabel} from './template-authority.js';
+export const sharedRecordInterfaces=Object.freeze([
+ {id:'record-evidence',name:'Evidence and source review',description:'Register exact source versions, locators, observations and review decisions.',tab:'evidence',fields:['sourceVersions','assertions'],status:'shared_record'},
+ {id:'record-findings',name:'Requirement assessment and findings',description:'Capture applicability, evidence sufficiency, professional findings and uncertainty.',tab:'matrix',fields:['requirements','findings'],status:'shared_record'},
+ {id:'record-actions',name:'Corrective action and verification',description:'Capture accountable owners, deadlines, deliverables and closure evidence.',tab:'actions',fields:['actions','verifications'],status:'shared_record'},
+ {id:'record-monitoring',name:'Monitoring observations',description:'Capture period-specific indicators, measurements and follow-up against shared commitments.',tab:'monitoring',fields:['indicators','measurements'],status:'shared_record'}
+].map(Object.freeze));
+export function templateStudioDirectory({catalog={},privateTemplates=[],projectId='',query='',kind='',sourceVersionId=''}={}){
+ const records=sharedRecordInterfaces.map(row=>({...row,kind:'record',version:'1',authority:'Application-authored interface',sources:[],fieldCount:row.fields.length}));
+ const layouts=engagementReportTemplates.map(row=>({id:row.id,name:row.name,description:row.description,kind:'layout',version:row.version,status:'working_layout',authority:'Application-authored layout',sources:row.references||[],fieldCount:row.sections.length,fields:[...new Set(row.sections.flatMap(section=>section.registers))]}));
+ const instruments=(catalog.instrumentIndex||[]).map(row=>({id:row.id,name:row.title||row.name,description:row.description||row.summary||'',kind:'source',version:row.definitionRevision||'1',status:row.mappingAcceptanceLabel||row.verificationStatus||'review_required',authority:sourceAuthorityLabel(row),sources:[{resourceVersionId:row.resourceVersionId,title:catalog.resources?.find(parent=>parent.resourceVersionId===row.resourceVersionId)?.title||row.parentTitle||row.publicationTitle||'Exact publication edition',locator:row.sourceLocator}],fieldCount:row.fieldCount||row.fields?.length||0,fields:row.canonicalPaths||[],resourceVersionId:row.resourceVersionId,contentAvailable:row.contentAvailable===true}));
+ const templates=privateTemplates.filter(row=>!projectId||row.projectId===projectId||(row.authorizedProjectIds||[]).includes(projectId)).map(row=>({id:row.id,name:row.name,description:'Versioned private template over the selected project’s shared engagement records.',kind:'private',version:row.latestVersion,status:row.status,authority:'Private template · source permissions apply',projectId:row.projectId,engagementId:row.engagementId,sources:row.sourceReferences||[],sourceCount:1,fields:row.sharedFields||[],fieldCount:row.fieldCount,versions:row.versions||[]}));
+ const terms=String(query).trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+ return [...templates,...records,...layouts,...instruments].filter(row=>(!kind||row.kind===kind)&&(!sourceVersionId||row.resourceVersionId===sourceVersionId||row.sources.some(source=>source.resourceVersionId===sourceVersionId))&&terms.every(term=>[row.name,row.description,row.authority,...row.fields||[]].join(' ').toLocaleLowerCase().includes(term)));
+}

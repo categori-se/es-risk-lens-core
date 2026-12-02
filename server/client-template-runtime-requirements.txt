@@ -1,0 +1,5 @@
+# Verified local native-template runtime, 23 October 2026.
+# Install explicitly into the runtime environment; the application never installs packages.
+lxml==6.1.1
+pypdf==6.14.2
+Pillow==11.3.0
