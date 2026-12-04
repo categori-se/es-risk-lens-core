@@ -1,4 +1,4 @@
-import {authorizedRouteAccounts, normalizeAccountRoute, projectPath} from './account-routes.js';
+import {authorizedRouteAccounts, resolveProjectAccountRoute, projectPath} from './account-route-identities.js';
 import {personalAccountForUser} from './workspace-organization.js';
 
 const identifier = value => typeof value === 'string' && value.length > 0 && value.length <= 192 && !/[\u0000-\u001f\u007f]/.test(value);
@@ -29,12 +29,17 @@ export function projectConsolidation(context, project) {
   const target = targets[0];
   if (!sameOrigin(source.origin, target.origin) || target.institution_reference_id !== marker.institutionId) return null;
   const path = projectPath(targetAccount, target);
-  if (!path || normalizeAccountRoute(path, context)?.projectId !== target.project_id) return null;
+  if (!path || resolveProjectAccountRoute(new URL(path,'https://esia.invalid'), context)?.projectId !== target.project_id) return null;
   return {source, sourceAccount, target, targetAccount, marker};
 }
 
 export function activeProjectRows(context, projects = context.projects || []) {
-  return projects.filter(project => !projectConsolidation(context, project));
+  // The ordinary directory already contains the exact current row objects.
+  // A row without a supersession marker cannot consolidate; avoid rescanning
+  // the whole portfolio for each of those rows. Detached caller projections
+  // still resolve against the current context, including its retained marker.
+  const currentRows = new Set(context.projects || []);
+  return projects.filter(project => currentRows.has(project) && !project.import_supersession || !projectConsolidation(context, project));
 }
 
 export function retainedProjectHistories(context, {accountId = personalAccountForUser(context)?.account_id} = {}) {

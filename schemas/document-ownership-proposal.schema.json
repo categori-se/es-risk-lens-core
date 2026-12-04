@@ -1,0 +1,16 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://esia.categori.se/schemas/document-ownership-proposal-v1.json",
+  "title":"Document ownership correction proposal",
+  "description":"A non-executable proposal to an existing visible account transaction within the same explicitly bound physical project. It provisions no account and transfers no bytes, ownership, source rights or access. Execution requires a separate custody review with current authority in both accounts and projects.",
+  "type":"object","additionalProperties":false,
+  "required":["request_id","expected_revision","project_id","destination_project_id","expected_destination_revision","note"],
+  "properties":{
+    "request_id":{"type":"string","pattern":"^[A-Za-z0-9][A-Za-z0-9_.:-]{0,191}$"},
+    "expected_revision":{"type":"integer","minimum":1},
+    "project_id":{"type":"string","pattern":"^[A-Za-z0-9][A-Za-z0-9_.:-]{0,191}$"},
+    "destination_project_id":{"type":"string","pattern":"^[A-Za-z0-9][A-Za-z0-9_.:-]{0,191}$"},
+    "expected_destination_revision":{"type":"integer","minimum":1},
+    "note":{"type":"string","minLength":3,"maxLength":2000}
+  }
+}

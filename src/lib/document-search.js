@@ -2,7 +2,7 @@ import {documentContext, documentContextSearch} from './document-context.js';
 import {documentAttributeSearchTerms, documentAttributeLabel, normalizeDocumentAttributes, normalizeDocumentAttributeSearch} from './document-attributes.js';
 import {canonicalCountryName} from './country-aliases.js';
 
-export const documentSearchFilters=Object.freeze({type:'documentTypes',author:'authorRoles',monitoring:'monitoringRoles',plan:'managementPlans',theme:'themes',country:'countries',region:'regions',sector:'sectors'});
+export const documentSearchFilters=Object.freeze({type:'documentTypes',author:'authorRoles',monitoring:'monitoringRoles',plan:'managementPlans',theme:'themes',country:'countries',region:'regions',sector:'sectors',activity:'workActivities'});
 const fold=normalizeDocumentAttributeSearch;
 export function documentSearchMatches(artifact,project,query={}) {
   const metadata={...artifact.original_metadata,...artifact.source_metadata},context=documentContext(metadata,{record:artifact,project});

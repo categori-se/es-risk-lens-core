@@ -51,6 +51,10 @@
             "client"
           ]
         },
+        "account_usage_role": {
+          "enum": ["lender", "client_project", "practitioner"],
+          "description": "Account workflow classification, separate from account kind, billing tier, memberships and resource permissions. Optional for existing accounts; only an authorized account manager may set it."
+        },
         "capability_tier": {
           "enum": [
             "community",

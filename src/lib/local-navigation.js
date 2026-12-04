@@ -24,7 +24,7 @@ export function localWorkspaceLinks({accountId, projectId, identityId,webHref} =
     comparison: path("/oversight-comparison", returnScope),
     backup: path("/oversight-backup", selected),
     context: `/account-context?${publicContext}`,
-    stylesheets:path('/app-styles'),library:path('/library'),resourcePortal:path('/resource-portal',selected),templates:path('/templates',selected),engagements:path('/engagements',selected),
+    stylesheets:path('/app-styles'),library:path('/library'),resourcePortal:path('/resource-portal',selected),templates:path('/templates'),engagements:path('/engagements',selected),
     frameworks:path('/frameworks',selected),audits:path('/audits',selected),practice:path('/practice'),sectors:path('/sectors'),publications:path('/publications',selected),archive:path('/research-archive'),licenses:path('/licenses'),peerReference:path('/portfolio-benchmark'),settings:path('/',{},'#lw-account-title'),newProject:path('/',{task:'create'},'#new-project'),importProject:path('/',{task:'import'},'#import-project')
   };
 }

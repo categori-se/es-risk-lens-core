@@ -14,7 +14,9 @@ Apache-2.0 shared mechanisms; version `0.1.0-alpha.3`. GitHub source releases do
 
 `downloadPrivateObject` from `./object-download` fetches sequential ranges, checks the pinned manifest, exact lengths and chunk digests, and invokes `assertCurrent` around asynchronous work. It returns a Blob within its configured memory bound, or writes to a caller-owned abortable writable destination. Output is closed only after success and aborted on failure. The caller must provide its original-session lifecycle checks and authenticated requests. A per-range hash and object pin do not establish an independently recorded whole-file digest.
 
-`readPrivateDownload` from `./download` supports the retained-object protocol with version ID, original size and recorded whole-file SHA-256. It uses at most 512 KiB per range, verifies the complete digest and clears partial bytes on failure.
+`readPrivateDownload` from `./download` supports the retained-object protocol with version ID, original size and recorded whole-file SHA-256. Its default remains 512 KiB per range. An application can pass an explicitly advertised `chunkBytes` between 64 KiB and 2 MiB; the application endpoint must independently enforce its own limit. The reader verifies the complete digest and clears partial bytes on failure.
+
+Local ESIA change, 4 December 2026: added the optional bounded `chunkBytes` argument for template source originals. This vendored modification is not a claim that the published upstream `0.1.0-alpha.3` release already contains it.
 
 Revocation denies later application reads, including a buffered range when the adapter observes revoked authority after reading it. There is a final-check/response race; delivered bytes cannot be recalled. Earlier provider URLs remain usable until their provider expiry or explicit provider policy invalidation. The owning app must convert every private delivery path before claiming complete coverage.
 

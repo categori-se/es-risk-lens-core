@@ -23,11 +23,29 @@ export const documentAttributeVocabulary = Object.freeze({
     ['management_plan','Management plan','ESMP'],
     ['management_framework','Management framework','ESMF'],
     ['monitoring_report','Monitoring report'],
+    ['supervision_report','Supervision / site visit report'],
     ['audit','Audit / compliance assessment','ESCA'],
     ['nts','Non-technical summary','NTS'],
     ['corrective_action','Corrective action / implementation report'],
+    ['action_tracking','Action / commitment tracking register','Action tracking register','ESAP tracker'],
+    ['operational_record','Operational / implementation record','Operational record'],
+    ['operational_log','Operational log'],
+    ['monitoring_log','Monitoring measurement / field log','Monitoring log'],
+    ['construction_record','Construction / contractor record','Construction record'],
+    ['closure_record','Closure / rehabilitation record','Closure record'],
+    ['inspection_record','Inspection record'],
+    ['incident_log','Incident record / log','Incident log'],
+    ['grievance_log','Grievance register / log','Grievance log'],
+    ['training_record','Training record / attendance log','Training record'],
+    ['commitment_register','E&S commitments register','Commitment register'],
     ['disclosure','Disclosure / consultation record'],
     ['other','Other document']
+  ],
+  workActivities: [
+    ['lender_due_diligence','Lender due diligence'],
+    ['lender_monitoring','Lender monitoring and supervision'],
+    ['client_planning','Client / project planning'],
+    ['client_implementation','Client / project implementation and operations']
   ],
   authorRoles: [
     ['client_operator','Project / client / operator'],['lender','Lender'],
@@ -72,7 +90,7 @@ export const documentAttributeVocabulary = Object.freeze({
 export const documentAttributeFields = Object.freeze({
   documentTypes:'Document purposes', authorRoles:'Author roles', monitoringRoles:'Monitoring roles',
   managementPlans:'Management plans and frameworks', themes:'Themes', countries:'Countries',
-  regions:'Regions', sectors:'Sectors', lifecycleStages:'Lifecycle stages'
+  regions:'Regions', sectors:'Sectors', lifecycleStages:'Lifecycle stages', workActivities:'Work activities'
 });
 const object = value => value && typeof value === 'object' && !Array.isArray(value);
 const fail = message => {throw Object.assign(new TypeError(message),{status:400,statusCode:400});};
@@ -85,6 +103,9 @@ export function normalizeDocumentAttributes(value) {
   if(!object(value)||Object.keys(value).some(key=>key!=='schemaVersion'&&!Object.hasOwn(documentAttributeFields,key))||value.schemaVersion!==1)fail('Use version 1 document indexing attributes and supported fields.');
   const result={schemaVersion:1};
   for(const field of Object.keys(documentAttributeFields)) {
+    // Keep historical v1 payloads byte-compatible: intake replay digests include
+    // the normalized assignment. New activity metadata is additive and optional.
+    if(field==='workActivities'&&!Object.hasOwn(value,field))continue;
     const items=value[field]??[];
     if(!Array.isArray(items)||items.length>30)fail(`${documentAttributeFields[field]} accepts at most 30 entries.`);
     result[field]=[...new Map(items.map(item=>{
@@ -109,6 +130,7 @@ export function readDocumentAttributeFields(read,base) {
   const result={...(base||{schemaVersion:1})};let present=false;
   for(const field of Object.keys(documentAttributeFields)) {
     const value=read(`attributes_${field}`);
+    if(field==='workActivities'&&!Object.hasOwn(base||{},field)&&(value===undefined||!String(value).trim()))continue;
     if(value!==undefined){present=true;result[field]=String(value).split(/\r?\n/).map(item=>item.trim()).filter(Boolean);}
   }
   return present||base?normalizeDocumentAttributes(result):undefined;

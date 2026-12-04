@@ -135,6 +135,19 @@
         "maxLength": 160
       }
     },
+    "workActivities": {
+      "title": "Work activities",
+      "description": "Optional explicit virtual-folder activities. These describe use of the same original and confer no custody, access, compliance or fulfillment status. Custom labels remain supported.",
+      "type": "array",
+      "maxItems": 30,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 160
+      },
+      "examples": [["lender_due_diligence", "lender_monitoring"], ["client_planning", "client_implementation"]]
+    },
     "lifecycleStages": {
       "title": "Lifecycle stages",
       "type": "array",

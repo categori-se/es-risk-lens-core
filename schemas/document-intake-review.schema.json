@@ -1,0 +1,17 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://esia.categori.se/schemas/document-intake-review-command-v1.json",
+  "title":"Document intake classification review command",
+  "description":"Changes semantic indexing and the account intake queue only. Exclusion retains original bytes, custody and existing source access. Confirmation is not a source-rights, identity, policy, AI-use or professional approval.",
+  "type":"object","additionalProperties":false,
+  "required":["request_id","expected_revision","project_id","status","disposition","attributes","note"],
+  "properties":{
+    "request_id":{"type":"string","pattern":"^[A-Za-z0-9][A-Za-z0-9_.:-]{0,191}$"},
+    "expected_revision":{"type":"integer","minimum":1},
+    "project_id":{"type":"string","pattern":"^[A-Za-z0-9][A-Za-z0-9_.:-]{0,191}$"},
+    "status":{"enum":["confirmed","needs_review"]},
+    "disposition":{"enum":["included","excluded"]},
+    "attributes":{"$ref":"document-attributes.schema.json"},
+    "note":{"type":"string","minLength":3,"maxLength":2000}
+  }
+}

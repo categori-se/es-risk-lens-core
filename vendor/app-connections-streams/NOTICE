@@ -2,3 +2,6 @@ Copyright 2026 categori.se.
 
 Licensed under the Apache License, Version 2.0.
 Application-specific services, credentials, customer data and private operating configuration are outside these shared source releases.
+
+Local ESIA modification, 4 December 2026: optional bounded download chunkBytes
+configuration, with the existing 512 KiB default and complete-file verification.

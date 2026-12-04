@@ -276,6 +276,11 @@ export function createEsiaApiClient({baseUrl = "", origin = globalThis.location?
     getDocumentMetadata:(artifactId,options={})=>corpusRequest(`/api/artifacts/${encodeURIComponent(artifactId)}/document-metadata`,options),
     updateDocumentAttributes:(artifactId,body,options={})=>corpusRequest(`/api/artifacts/${encodeURIComponent(artifactId)}/attributes`,{...options,method:'PATCH',body}),
     documentAttributeHistory:(artifactId,query={},options={})=>corpusRequest(`/api/artifacts/${encodeURIComponent(artifactId)}/attributes/history${Object.keys(query).length?'?'+new URLSearchParams(query):''}`,options),
+    documentIntakeReview:(artifactId,options={})=>corpusRequest(`/api/artifacts/${encodeURIComponent(artifactId)}/intake-review`,options),
+    updateDocumentIntakeReview:(artifactId,body,options={})=>corpusRequest(`/api/artifacts/${encodeURIComponent(artifactId)}/intake-review`,{...options,method:'PATCH',body}),
+    documentIntakeReviewHistory:(artifactId,query={},options={})=>corpusRequest(`/api/artifacts/${encodeURIComponent(artifactId)}/intake-review/history${Object.keys(query).length?'?'+new URLSearchParams(query):''}`,options),
+    proposeDocumentOwnership:(artifactId,body,options={})=>corpusRequest(`/api/artifacts/${encodeURIComponent(artifactId)}/ownership-proposals`,{...options,method:'POST',body}),
+    documentOwnershipProposals:(artifactId,query={},options={})=>corpusRequest(`/api/artifacts/${encodeURIComponent(artifactId)}/ownership-proposals${Object.keys(query).length?'?'+new URLSearchParams(query):''}`,options),
     searchDocuments:(query={},options={})=>corpusRequest(`/api/document-search${Object.keys(query).length?'?'+new URLSearchParams(query):''}`,options),
     getInstitutionDiscovery:(projectId,options={})=>corpusRequest(`/api/projects/${encodeURIComponent(projectId)}/institution-discovery`,options),
     previewInstitutionDiscovery:(projectId,body,options={})=>corpusRequest(`/api/projects/${encodeURIComponent(projectId)}/institution-discovery/preview`,{...options,method:'POST',body}),
@@ -311,9 +316,10 @@ export function createEsiaApiClient({baseUrl = "", origin = globalThis.location?
     session: async (options = {}) => completeSession(await request("/api/session-context", options), options),
     bootstrap: (options = {}) => request("/api/session-context?mode=bootstrap", options),
     projectDirectoryPage: ({limit = 40, after} = {}, options = {}) => {
-      if (!Number.isSafeInteger(limit) || limit < 1 || limit > 40 || after !== undefined && (typeof after !== "string" || !/^[A-Za-z0-9_-]{1,4096}$/.test(after))) throw new EsiaApiError(0, "Choose a bounded current project directory page.");
+      if (!Number.isSafeInteger(limit) || limit < 1 || limit > 100 || after !== undefined && (typeof after !== "string" || !/^[A-Za-z0-9_-]{1,4096}$/.test(after))) throw new EsiaApiError(0, "Choose a bounded current project directory page.");
       return request(`/api/projects?${new URLSearchParams({limit: String(limit), ...(after ? {after} : {})})}`, options);
     },
+    sharedProjectBySlug:(slug,options={})=>{if(typeof slug!=='string'||!/^[a-z0-9][a-z0-9-]{0,119}$/.test(slug))throw new EsiaApiError(0,'Choose one readable shared-project address.');return request(`/api/project-groups/${encodeURIComponent(slug)}`,options);},
     projectBySlug:(accountId,slug,options={})=>request(`/api/accounts/${encodeURIComponent(accountId)}/projects/by-slug/${encodeURIComponent(slug)}`,options),
     project:(projectId,options={})=>request(`/api/projects/${encodeURIComponent(projectId)}`,options),
     provisionAccount: (body,options={})=>request('/api/accounts',{...options,method:'POST',body}),

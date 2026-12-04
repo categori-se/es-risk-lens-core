@@ -1,4 +1,4 @@
-import {assertAccountDefinition, assertAccountEntitlement, activeAccountMember} from '../src/lib/account-policy.js';
+import {assertAccountDefinition, assertAccountEntitlement, assertAccountUsageRole, activeAccountMember} from '../src/lib/account-policy.js';
 import {validateWorkspaceParticipation} from '../vendor/workspace-contracts/src/index.js';
 
 // Shared by memory and DynamoDB stores. A caller cannot bypass these invariants
@@ -18,6 +18,7 @@ export async function prepareAccountBoundaryTransaction(input,{get,conflict}) {
       if (!operation.put && !operation.delete) continue;
       if (operation.pk.startsWith('ACCOUNT#') && operation.sk==='PROFILE') {
         const previous=await get(operation.pk,'PROFILE'),value=operation.put?.value;
+        if (value) assertAccountUsageRole(value);
         if (previous?.value.policy_version===1) {
           if (!value) throw Error('Versioned account custody cannot be deleted.');
           assertAccountDefinition(value,{allowLegacy:false});

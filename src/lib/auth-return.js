@@ -23,7 +23,7 @@ const navigationFields = new Set([
   'documentContext', 'documentFilter', 'format', 'asOf', 'framework', 'standard',
   'filter', 'page', 'cycleId', 'missionId', 'requirementId', 'findingId', 'findingRevision',
   'eventId', 'actionId', 'requestId', 'sourceVersionId', 'reportType', 'reportTemplate',
-  'phase', 'criterion', 'actionRevision', 'cycle'
+  'phase', 'criterion', 'actionRevision', 'cycle', 'transaction'
 ]);
 const invitationField = key => ['invitation', 'invitation_token', 'invitation_revision'].includes(key.toLowerCase());
 const controls = /[\u0000-\u001f\u007f]/;
@@ -33,6 +33,7 @@ function applicationPath(pathname) {
   if (legacyPaths.has(pathname)) return true;
   const account = /^\/@[a-z0-9_][a-z0-9_.-]{0,191}(?:\/-\/([a-z-]+))?\/?$/i.exec(pathname);
   if (account) return !account[1] || accountViews.has(account[1]);
+  if (/^\/projects\/[A-Za-z0-9_.:-]{1,192}\/?$/.test(pathname)) return true;
   const project = /^\/@[a-z0-9_][a-z0-9_.-]{0,191}\/projects\/[A-Za-z0-9_.:-]{1,192}(?:\/([a-z-]+))?\/?$/i.exec(pathname);
   if (project) return !project[1] || projectAreas.has(project[1]);
   return /^\/n\/[A-Za-z0-9_.:-]{1,192}\/?$/.test(pathname);
@@ -57,8 +58,9 @@ export function authReturnPath(href, origin) {
     const query = new URLSearchParams();
     for (const [key, value] of url.searchParams) {
       if (!navigationFields.has(key)) continue;
-      if (query.has(key) || controls.test(value) || value.includes('\\') ||
-          (key === 'q' ? value.length > 256 : !/^[A-Za-z0-9_.:-]{1,224}$/.test(value))) return fallback;
+      if (key==='view'&&value===''&&url.searchParams.getAll(key).length===1)continue;
+      if (query.has(key) || url.searchParams.getAll(key).length!==1 || controls.test(value) || value.includes('\\') ||
+          (key === 'q' ? value.length > 256 : key==='view'&&/^@[a-z0-9_][a-z0-9_.-]{0,191}$/i.test(value) ? value.includes('..') : !/^[A-Za-z0-9_.:-]{1,224}$/.test(value))) return fallback;
       query.set(key, value);
     }
     const anchor = /^#[A-Za-z][A-Za-z0-9_-]{0,127}$/.test(url.hash) &&

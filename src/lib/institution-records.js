@@ -1,5 +1,7 @@
 import {demoProjectGroups} from "./demo-project-groups.js";
 import {getSourceProvenance} from "./source-reference-provenance.js";
+import {documentFileDisplay} from './document-display-name.js';
+import {accountUsageRole} from './account-policy.js';
 
 // Presentation identities and dated public transaction references. They are not
 // account IDs, permissions, mandates, findings or a statement of current debt.
@@ -101,7 +103,8 @@ function fileProjection(report, project, canonicalProjectId) {
   const retention = {status, label: labels[status], availability: text(retentionInput.availability) || "not_checked", ...(versionId ? {versionId} : {}), ...(/^[a-f0-9]{64}$/.test(sha256) ? {sha256} : {})};
   const provenanceInput = object(report.provenance) ? report.provenance : {};
   const provenance = {publisher: field(provenanceInput, ["publisher"]) || field(report, ["publisher"]) || field(metadata, ["publisher"]), sourceUrl, sourceHost: sourceUrl ? new URL(sourceUrl).hostname : "", custodyAccountId: ownerAccount, recordedScope: field(metadata,["documentScope", "projectScope", "sourceScope"]), locator: field(provenanceInput, ["locator"]) || field(report, ["locator"]), capturedAt: field(provenanceInput, ["capturedAt"]) || field(retentionInput, ["capturedAt"])};
-  return {id, key: JSON.stringify([pid, id]), projectId: pid, canonicalProjectId, title: field(report, ["title"]) || field(metadata,["title"]) || field(report,["name", "filename"]) || id, filename: field(report, ["filename", "name"]), type: field(original,["content_type"]) || field(report, ["content_type", "mediaType", "mime_type", "type"]), documentDate: field(report, ["documentDate", "document_date"]) || field(metadata, ["documentDate", "document_date"]), owner, sharing, retention, provenance, publicSource: publicSourceFor(sourceUrl), rightsHolder: field(report, ["rightsHolder", "rights_holder"]) || null, attribution: field(report, ["attribution"]) || field(provenanceInput, ["attribution"]) || null, record: copy(report)};
+  const display=documentFileDisplay(report);
+  return {id, key: JSON.stringify([pid, id]), projectId: pid, canonicalProjectId, title: display.title, filename: display.filename, filenameBasis:display.filenameBasis, filenameNote:display.filenameNote, type: field(original,["content_type"]) || field(report, ["content_type", "mediaType", "mime_type", "type"]), documentDate: field(report, ["documentDate", "document_date"]) || field(metadata, ["documentDate", "document_date"]), owner, sharing, retention, provenance, publicSource: publicSourceFor(sourceUrl), rightsHolder: field(report, ["rightsHolder", "rights_holder"]) || null, attribution: field(report, ["attribution"]) || field(provenanceInput, ["attribution"]) || null, record: copy(report)};
 }
 
 /**
@@ -117,6 +120,9 @@ export function buildInstitutionPortfolio({institutionId, accountId, accounts = 
   }
   const notes = ["Only the supplied visible project and file records appear here. Public transaction references do not grant access to another account or its records.", "Historical, proposed, unsigned and cancelled financing are distinct. Transaction counts include disclosed amendments where listed; they do not sum loans, guarantees or current exposure.", "Document custody, sharing and retention remain unverified unless explicitly recorded. A public source link is not proof of archived bytes."];
   if (!institution) return freeze({institution: null, projects: [], transactions: [], reports: [], files: [], summary: {projectCount: 0, projectRecordCount: 0, transactionCount: 0, fileCount: 0, retainedFileCount: 0}, notes: [...notes, "The selected institution or accessible account was not identified."]});
+  const viewpointAccount=accounts.find(account=>object(account)&&text(account.account_id||account.id)===accountId)||accounts.find(account=>object(account)&&account.institution_reference_id===institutionId);
+  const usageRole=accountUsageRole(viewpointAccount||{institution_reference_id:institution.id});
+  institution={...institution,accountUsageRole:usageRole,account_usage_role:usageRole};
   const selected = [], selectedIds = new Set();
   const fileProjectIds=Array.isArray(accountFileProjectIds)?new Set(accountFileProjectIds):null;
   for (const project of Array.isArray(projects) ? projects : []) {
@@ -179,7 +185,7 @@ export function buildInstitutionPortfolio({institutionId, accountId, accounts = 
     }
   }
   if (fallback) notes.push(fileProjectIds?"File visibility follows your authorized project and document access. Records from other accounts keep their source custody; visibility here does not transfer ownership or establish an account-to-account sharing agreement.":"This page is an exact accessible-account view. Its name is not a verified institutional identity and does not merge it with a catalog institution.");
-  return freeze({institution: copy(institution), projects: projected, transactions, ...(fallback ? {fileAccounts: accounts.filter(account => object(account) && text(account.account_id || account.id)).map(account => ({accountId: text(account.account_id || account.id), name: text(account.name) || text(account.account_id || account.id)}))} : {}), reports: projected.flatMap(item => item.reports), files, directFiles,
+  return freeze({institution: copy(institution), projects: projected, transactions, ...(fallback ? {fileAccounts: accounts.filter(account => object(account) && text(account.account_id || account.id)).map(account => ({accountId: text(account.account_id || account.id), name: text(account.name) || text(account.account_id || account.id),accountUsageRole:accountUsageRole(account)}))} : {}), reports: projected.flatMap(item => item.reports), files, directFiles,
     summary: {projectCount: projected.length, projectRecordCount: selected.length, transactionCount: transactions.length, fileCount: files.length, retainedFileCount: files.filter(file => file.retention.status === "retained").length}, notes});
 }
 

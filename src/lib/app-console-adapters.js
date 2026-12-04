@@ -94,6 +94,17 @@ export function createHostedAppConsoleAdapter({getSnapshot,navigate,window:win=g
         if(Object.keys(input).some(name=>name!=='artifact_id')||typeof input.artifact_id!=='string'||!input.artifact_id||input.artifact_id.length>192||typeof api.getDocumentMetadata!=='function')fail('Supply one selected document ID for metadata inspection.');
         guard();const result=await api.getDocumentMetadata(input.artifact_id);guard();if(result.projectId!==selected.projectId)fail('The metadata belongs to another project.');return result;
       }
+      if(['intake-read','intake-save','intake-history','ownership-propose','ownership-proposals'].includes(action)){
+        const {artifact_id,...body}=input;
+        if(typeof artifact_id!=='string'||!/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,191}$/.test(artifact_id)||artifact_id.includes('..')||typeof api.request!=='function')fail('Choose one exact document in the selected signed-in project.');
+        const write=['intake-save','ownership-propose'].includes(action);
+        if(write&&(typeof body.request_id!=='string'||!Number.isSafeInteger(body.expected_revision)||body.expected_revision<1||body.project_id!==undefined&&body.project_id!==selected.projectId))fail('Use a stable request_id, explicit expected_revision and the selected project for an intake change.');
+        if(action==='intake-read'&&Object.keys(body).length)fail('Read one exact intake review without extra fields.');
+        const suffix=action.startsWith('ownership-')?'ownership-proposals':'intake-review'+(action==='intake-history'?'/history':'');
+        const query=!write&&action!=='intake-read'&&Object.keys(body).length?'?'+new URLSearchParams(body):'';
+        guard();const result=await api.request(`/api/artifacts/${encodeURIComponent(artifact_id)}/${suffix}${query}`,write?{method:action==='intake-save'?'PATCH':'POST',body:{...body,project_id:selected.projectId}}:{});guard();
+        if(result.artifact?.project_id!==selected.projectId)fail('The intake response belongs to another selected project.');return result;
+      }
       if(action==='custody-history'){
         const {artifact_id,...query}=input;if(typeof artifact_id!=='string'||!artifact_id||artifact_id.length>192)fail('Supply one exact document ID.');
         if(typeof api.sourceAssociationHistory!=='function')fail('Source custody history is unavailable in this application.');

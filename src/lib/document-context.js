@@ -4,7 +4,7 @@ import {documentAttributeLabel} from './document-attributes.js';
 import {canonicalCountryName} from './country-aliases.js';
 export const documentContextFields = Object.freeze({
   documentTypes: "Document purposes", authorRoles: "Author roles", monitoringRoles: "Monitoring roles",
-  managementPlans: "Management plans and frameworks",
+  managementPlans: "Management plans and frameworks", workActivities: "Work activities",
   standards: "Reference standards", themes: "Themes", countries: "Countries",
   regions: "Regions", sectors: "Sectors", lifecycle: "Lifecycle stages", frameworks: "Framework references"
 });
@@ -19,7 +19,7 @@ const namedStandard = /^(?:(?:IFC\s+(?:PS|Performance Standard)\s*[1-8])|(?:(?:W
 
 export function documentContext(metadata = {}, {record = {}, project = {}, requirements = []} = {}) {
   const attributes = {
-    documentTypes: values(metadata.documentType ?? record.documentType), authorRoles: [], monitoringRoles: [], managementPlans: [],
+    documentTypes: values(metadata.documentType ?? record.documentType), authorRoles: [], monitoringRoles: [], managementPlans: [], workActivities: [],
     standards: values(record.standards).concat(values(metadata.standards), values(metadata.referenceStandards)),
     themes: values(metadata.themes).concat(values(record.themes)),
     countries: values(metadata.countries ?? metadata.country).concat(values(record.countries ?? record.country)),

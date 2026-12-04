@@ -2,6 +2,30 @@
 // This module is shared by the server and presentation; it grants no content access.
 export const accountKinds = Object.freeze(['private', 'team', 'pro', 'enterprise', 'client']);
 export const accountKindLabels = Object.freeze({private:'Private Account', team:'Team Account', pro:'Pro Account', enterprise:'Enterprise Account', client:'Client Account'});
+export const accountUsageRoles = Object.freeze(['lender','client_project','practitioner']);
+export const accountUsageRoleLabels = Object.freeze({lender:'Lender / finance institution',client_project:'Client / project',practitioner:'Individual expert / practitioner'});
+// Institution and project mappings are separate controlled inputs.
+// Use an explicit account usage role when no generic account-kind default applies.
+const lenderReferences = new Set();
+const clientProjectReferences = new Set();
+export function accountUsageRole(account) {
+  if (!account || typeof account !== 'object') return null;
+  // An invalid explicit classification never silently becomes a default.
+  if (account.account_usage_role !== undefined) return accountUsageRoles.includes(account.account_usage_role) ? account.account_usage_role : null;
+  if (account.institution_reference_id !== undefined) return lenderReferences.has(account.institution_reference_id) ? 'lender' : clientProjectReferences.has(account.institution_reference_id) ? 'client_project' : null;
+  if (accountKind(account) === 'private') return 'practitioner';
+  if (accountKind(account) === 'client') return 'client_project';
+  return null;
+}
+export function assertAccountUsageRole(account) {
+  if (account?.account_usage_role !== undefined && !accountUsageRoles.includes(account.account_usage_role)) throw new TypeError('Choose a lender, client/project or individual expert/practitioner account usage role.');
+  return account;
+}
+export function accountUsageRoleSource(account) {
+  if (account?.account_usage_role !== undefined) return accountUsageRoles.includes(account.account_usage_role) ? 'explicit' : 'unclassified';
+  if (!accountUsageRole(account)) return 'unclassified';
+  return account?.institution_reference_id !== undefined ? 'institution_reference' : 'account_kind';
+}
 export const accountTierEligibility = Object.freeze({private:['community','team','pro','enterprise'], team:['team'], pro:['pro'], enterprise:['enterprise'], client:['client']});
 export const accountTierLimits = Object.freeze({
   community:Object.freeze({projects:3, compute_units:80, storage_bytes:2 * 1000 ** 3}),
@@ -24,6 +48,7 @@ export function capabilityTier(account) {
 }
 export function assertAccountDefinition(account, {allowLegacy = true} = {}) {
   if (!object(account)) invalid('An account definition is required.');
+  assertAccountUsageRole(account);
   if (account.policy_version === undefined && allowLegacy) return account;
   if (account.policy_version !== 1 || !accountKinds.includes(account.account_kind) ||
       !accountTierEligibility[account.account_kind].includes(account.capability_tier) ||

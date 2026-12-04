@@ -53,7 +53,7 @@
       "name": "@categori/app-connections-streams",
       "version": "0.1.0-alpha.3",
       "license": "Apache-2.0",
-      "sourceTreeSha256": "f32129bd6bec83038f4b1c8519f2c70d8ab5311f98a43762a1996d13f7fc9ba5",
+      "sourceTreeSha256": "fec81e2c16f77a89aab80549b0cf88a9ee25a1791123c27daf43dfbe99a4841b",
       "sourceTreeDigestContract": "sorted-relative-path-sha256-pretty-json-lf-v1",
       "retainedNotices": [
         {
@@ -62,7 +62,7 @@
         },
         {
           "path": "NOTICE",
-          "sha256": "ad92e2180457a6ae2c7ce9235831a24e6f264fe4b82f38281b7dcb6d4acd8942"
+          "sha256": "8ee7290d240b4808fb92fd23a56e50dfbb31010c6901c7c1b027fc3cc1c5bea8"
         }
       ],
       "reference": {
@@ -74,7 +74,7 @@
       "actualDistributedFiles": [
         {
           "path": "download.mjs",
-          "sha256": "d67253efbb07787a2606787be0047154b90befbf7eb934c875afb0fd9e012aac"
+          "sha256": "28d6102a9d76b335ebb95c894566ce8626e653d83828eb69f458fffd530e6960"
         },
         {
           "path": "index.mjs",
@@ -86,7 +86,7 @@
         },
         {
           "path": "NOTICE",
-          "sha256": "ad92e2180457a6ae2c7ce9235831a24e6f264fe4b82f38281b7dcb6d4acd8942"
+          "sha256": "8ee7290d240b4808fb92fd23a56e50dfbb31010c6901c7c1b027fc3cc1c5bea8"
         },
         {
           "path": "object-download.mjs",
@@ -102,7 +102,7 @@
         },
         {
           "path": "README.md",
-          "sha256": "d74df963258fc0f38650f039702c4ae4e8e24317c3b493b6f1845949ec8ba8d0"
+          "sha256": "d035b903b0ccde9c985560e40eb0d57d10930adf503fed92b48a01643a58caf7"
         }
       ]
     },

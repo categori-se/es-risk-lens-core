@@ -24,7 +24,7 @@ export function workspaceProjectRows(context, {accountId, teamIds} = {}) {
 // Group only supplied visible records. Standalone records keep their exact
 // project identity and owning account instead of becoming synthetic demo hubs.
 export function workspaceProjectChoices(projects, {previewMode = false, accounts = [], context} = {}) {
-  if (context) projects = activeProjectRows(context, projects);
+  if (context && previewMode) projects = activeProjectRows(context, projects);
   const entries = previewMode ? groupDemoProjectReviews(projects) : context ? canonicalProjectEntries(projects,context) : projects.map(project => ({kind: 'project', project}));
   return entries.map(entry => {
     const grouped = entry.kind === 'group', project = grouped ? entry.group : entry.project;
