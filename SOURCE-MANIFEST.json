@@ -2,10 +2,10 @@
   "format": "risk-lens-public-source",
   "schemaVersion": 1,
   "package": "@categori/es-risk-lens-core",
-  "version": "0.2.0-preview.4",
+  "version": "0.2.0-preview.5",
   "status": "source-preview",
   "license": "Apache-2.0",
-  "publicationAuthorization": "Owner-authorized public neutral Risk Lens filing-aware source update on 4 December 2026; no hosted or customer data.",
+  "publicationAuthorization": "Owner-authorized neutral Risk Lens capture-display software update on 5 December 2026; no hosted or customer data.",
   "dataBoundary": {
     "freshDeploymentsStartEmpty": true,
     "hostedAndDemonstrationDatasetsBundled": false,
@@ -14,7 +14,7 @@
     "credentialsAndHostedBindingsBundled": false,
     "testFixtures": "Fabricated technical fixtures only; no professional or model-quality acceptance claimed."
   },
-  "sourceTreeSha256": "f06e4f58d6a3d0fad8ede9e25d5d14e5f82485c05180dbff1de065c57632572c",
+  "sourceTreeSha256": "8c81bc262b10cd874fc5788e1b0530cdc87c406ad011fe84efe430982dcbb0b1",
   "files": [
     {
       "path": "ACKNOWLEDGEMENTS.md",
@@ -69,12 +69,12 @@
     {
       "path": "package-lock.json",
       "bytes": 116425,
-      "sha256": "a46ca1fa1cc95d536c24c746c09055d3efdc60f5746c933dd3d6e5999f4e79a6"
+      "sha256": "1130d9a6565942ecd553b08d3d665941799207863347fa43cdcf7218cb93915d"
     },
     {
       "path": "package.json",
       "bytes": 1333,
-      "sha256": "316340934ff72362a48b95fd901ebe87678a02c16b94bb993f44709cb7aec9e7"
+      "sha256": "ae6daa5159b086b7fe969505228780bd80cbc994a3c6a01a8a7f4ad5a5fa63eb"
     },
     {
       "path": "schemas/account-policy.schema.json",
@@ -908,8 +908,8 @@
     },
     {
       "path": "src/lib/document-display-name.js",
-      "bytes": 4168,
-      "sha256": "63d4191e4f76006598e11f71c1f6876cf31f59a2dfafd2bb1f7865013ae64962"
+      "bytes": 7293,
+      "sha256": "7bffdb9648613a1aa7bc787711a46581b8e45101f8078edf2896b7d118dcdf69"
     },
     {
       "path": "src/lib/document-project-association.js",
@@ -1444,7 +1444,7 @@
     {
       "path": "third-party/npm-dependency-inventory.json",
       "bytes": 166941,
-      "sha256": "f4214dbcbccf0b50fc584bd051f65179acd0e550cd58265fca00674dad07b021"
+      "sha256": "040343084171017aeabd6ccd0c29c27309d17ed57381d04e577f96ba9391f078"
     },
     {
       "path": "third-party/shared-components.json",
