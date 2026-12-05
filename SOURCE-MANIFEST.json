@@ -5,7 +5,7 @@
   "version": "0.2.0-preview.5",
   "status": "source-preview",
   "license": "Apache-2.0",
-  "publicationAuthorization": "Owner-authorized neutral Risk Lens capture-display software update on 5 December 2026; no hosted or customer data.",
+  "publicationAuthorization": "Owner-authorized neutral Risk Lens capture, API transport and transaction-generation software update on 5 December 2026; no hosted or customer data.",
   "dataBoundary": {
     "freshDeploymentsStartEmpty": true,
     "hostedAndDemonstrationDatasetsBundled": false,
@@ -14,7 +14,7 @@
     "credentialsAndHostedBindingsBundled": false,
     "testFixtures": "Fabricated technical fixtures only; no professional or model-quality acceptance claimed."
   },
-  "sourceTreeSha256": "8c81bc262b10cd874fc5788e1b0530cdc87c406ad011fe84efe430982dcbb0b1",
+  "sourceTreeSha256": "1d9e25c78301544d7fd97e04eb270ab46eb9e3b3e1a6d1b54fa4e47291b4cfa4",
   "files": [
     {
       "path": "ACKNOWLEDGEMENTS.md",
@@ -168,8 +168,8 @@
     },
     {
       "path": "server/access-store.mjs",
-      "bytes": 12826,
-      "sha256": "21e679e7771b53d4f3a4211687fa66b51713adc7a57bb57577f1f2692e0b5a06"
+      "bytes": 13295,
+      "sha256": "42e660f38f06d20978172811bda7ce35a1e3e3da23bb551358d06c3f5b1d3e88"
     },
     {
       "path": "server/account-policy-store.mjs",
@@ -445,6 +445,11 @@
       "path": "server/geojson-editing.mjs",
       "bytes": 8525,
       "sha256": "64e35c08ee0bacbbcfd09b53bfc0b5803b513834cd9e9729a441bff46535c715"
+    },
+    {
+      "path": "server/intake-validation-authority.mjs",
+      "bytes": 4993,
+      "sha256": "b93e44b31b69f50de96e3574d511064097192e8a932d80be27ad67bb4e64cd45"
     },
     {
       "path": "server/local-account-workspace.mjs",
@@ -728,8 +733,8 @@
     },
     {
       "path": "src/lib/access-api.js",
-      "bytes": 47672,
-      "sha256": "e89d21fdca3f85e0e33876d149052b7fe2e422915965b9b48fb1a6bbdb128c4b"
+      "bytes": 48054,
+      "sha256": "852896e71a9fa10bb113236346ff570ae8bfc8f1339115f786597ac1c8380067"
     },
     {
       "path": "src/lib/access-model.js",

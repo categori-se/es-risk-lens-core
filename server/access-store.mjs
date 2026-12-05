@@ -1,6 +1,7 @@
 // The service reads authority by exact primary key. Indexes are navigation hints only.
 import {isDeepStrictEqual} from 'node:util';
 import {prepareAccountBoundaryTransaction} from './account-policy-store.mjs';
+import {prepareIntakeValidationAuthorityTransaction} from './intake-validation-authority.mjs';
 export class AccessConflict extends Error {
   constructor() { super("Access records changed; reload and retry."); this.statusCode = 409; }
 }
@@ -87,7 +88,7 @@ export async function prepareDocumentAuthorityTransaction(input, {get}) {
     assertProjectSourceAuthority(marker.put, scope);
   }
   if (operations.length > 100) throw Object.assign(new Error("Document authority checks exceed the transaction limit."), {statusCode: 413});
-  return operations;
+  return prepareIntakeValidationAuthorityTransaction(operations,{get});
 }
 export function assertGrantSetTransaction(operations) {
   const resources = new Set(operations.filter(operation => /^(PROJECT|DOCUMENT|NOTEBOOK|ENGAGEMENT)#/.test(operation.pk) && operation.sk.startsWith("GRANT#") && (operation.put || operation.delete)).map(operation => operation.pk));
@@ -118,6 +119,11 @@ export function assertTeamSetTransaction(operations) {
 }
 export function assertAppendOnlyAuditOperation(operation) {
   if (operation.put && (operation.put.pk !== operation.pk || operation.put.sk !== operation.sk)) throw new TypeError("Transaction row keys must match their condition keys");
+  if(operation.pk.startsWith('INTAKE_VALIDATION#')&&['RECEIPT#','MEMBERS#','REQUEST#'].some(prefix=>operation.sk.startsWith(prefix))){
+    if(!operation.put&&!operation.delete)return;
+    if(operation.expected!==null||!operation.put||operation.delete||operation.put.revision!==1)throw new AccessConflict();
+    return;
+  }
   if (operation.pk.startsWith("ENGAGEMENT_REVISION#") || operation.pk.startsWith("ENGAGEMENT_ISSUED#")) {
     if (!operation.put && !operation.delete) return;
     const type = operation.pk.startsWith("ENGAGEMENT_REVISION#") ? "engagement_revision" : "engagement_issued_rendition";
