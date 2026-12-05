@@ -1,3 +1,4 @@
+import {documentProjectScope} from './document-project-association.js';
 import {demoProjectGroups} from "./demo-project-groups.js";
 import {getSourceProvenance} from "./source-reference-provenance.js";
 import {documentFileDisplay} from './document-display-name.js';
@@ -145,10 +146,12 @@ export function buildInstitutionPortfolio({institutionId, accountId, accounts = 
   const seenFiles = new Set();
   for (const report of Array.isArray(reports) ? reports : []) {
     if (!object(report)) continue;
-    const selection = selectedById.get(text(report.project_id || report.projectId));if (!selection) continue;
+    const filing=report.artifact_id?documentProjectScope(report):null;
+    if(report.document_project_association&&!filing)continue;
+    const selection = selectedById.get(filing?.projectId||text(report.project_id || report.projectId));if (!selection) continue;
     // A contradictory explicit account field does not belong to this visible
     // project's file list, even if a report ID or canonical name happens to match.
-    const reportAccount = text(report.account_id || report.accountId), projectAccount = accountIdOf(selection.project);
+    const reportAccount = filing?.accountId||text(report.account_id || report.accountId), projectAccount = accountIdOf(selection.project);
     if (reportAccount && projectAccount && reportAccount !== projectAccount) continue;
     const file = fileProjection(report, selection.project, selection.canonicalProjectId);
     if (!file || seenFiles.has(file.key)) continue;

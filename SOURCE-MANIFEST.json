@@ -2,10 +2,10 @@
   "format": "risk-lens-public-source",
   "schemaVersion": 1,
   "package": "@categori/es-risk-lens-core",
-  "version": "0.2.0-preview.3",
+  "version": "0.2.0-preview.4",
   "status": "source-preview",
   "license": "Apache-2.0",
-  "publicationAuthorization": "User-authorized corresponding GitHub software update; policy terminology and provenance presentation only. Institutional/project datasets and four maintained policy models remain excluded.",
+  "publicationAuthorization": "Owner-authorized public neutral Risk Lens filing-aware source update on 4 December 2026; no hosted or customer data.",
   "dataBoundary": {
     "freshDeploymentsStartEmpty": true,
     "hostedAndDemonstrationDatasetsBundled": false,
@@ -14,7 +14,7 @@
     "credentialsAndHostedBindingsBundled": false,
     "testFixtures": "Fabricated technical fixtures only; no professional or model-quality acceptance claimed."
   },
-  "sourceTreeSha256": "b4a8a9366254e108354a645bc4da9086f90e4035be02cde552f48a42fa50d47a",
+  "sourceTreeSha256": "f06e4f58d6a3d0fad8ede9e25d5d14e5f82485c05180dbff1de065c57632572c",
   "files": [
     {
       "path": "ACKNOWLEDGEMENTS.md",
@@ -69,12 +69,12 @@
     {
       "path": "package-lock.json",
       "bytes": 116425,
-      "sha256": "619d6bc8e43f248b532bb08095d8a442f8a10f34de08040522ac1edb588c8074"
+      "sha256": "a46ca1fa1cc95d536c24c746c09055d3efdc60f5746c933dd3d6e5999f4e79a6"
     },
     {
       "path": "package.json",
       "bytes": 1333,
-      "sha256": "253b616e1114b5f5f540870e2d31ef7de3e3ec4e182e07bb6a5ef3c41386ad54"
+      "sha256": "316340934ff72362a48b95fd901ebe87678a02c16b94bb993f44709cb7aec9e7"
     },
     {
       "path": "schemas/account-policy.schema.json",
@@ -728,8 +728,8 @@
     },
     {
       "path": "src/lib/access-api.js",
-      "bytes": 46748,
-      "sha256": "d4dfcf39cd82240e5f330ce5bc4d3ccd3e4810313c240111ff9ded1ab2440724"
+      "bytes": 47672,
+      "sha256": "e89d21fdca3f85e0e33876d149052b7fe2e422915965b9b48fb1a6bbdb128c4b"
     },
     {
       "path": "src/lib/access-model.js",
@@ -912,6 +912,11 @@
       "sha256": "63d4191e4f76006598e11f71c1f6876cf31f59a2dfafd2bb1f7865013ae64962"
     },
     {
+      "path": "src/lib/document-project-association.js",
+      "bytes": 1810,
+      "sha256": "a108186071b1bce42a01b5d007c7c2deb8d14c2dd1158d03b35e409fa1ee9f2c"
+    },
+    {
       "path": "src/lib/document-relations.js",
       "bytes": 6318,
       "sha256": "93f2b6de5ef60b077f0e3f7a24081a914086dbede741e504e04f9751607f32d6"
@@ -1048,8 +1053,8 @@
     },
     {
       "path": "src/lib/institution-records.js",
-      "bytes": 18141,
-      "sha256": "91f7ae37f7e9c25f7aa6d5814ebd7a273b4fb9dcfe52ded24510eaaa887cdf56"
+      "bytes": 18384,
+      "sha256": "44b3bfb2958bfee56c7c40355c33f2f79bd70ab846981eba9faa103b1c55a4ea"
     },
     {
       "path": "src/lib/invitation-return.js",
@@ -1439,7 +1444,7 @@
     {
       "path": "third-party/npm-dependency-inventory.json",
       "bytes": 166941,
-      "sha256": "31f226d2cd1d15b478729f4803a95177095cf229e3441ad38c2e24a1d0138b63"
+      "sha256": "f4214dbcbccf0b50fc584bd051f65179acd0e550cd58265fca00674dad07b021"
     },
     {
       "path": "third-party/shared-components.json",
