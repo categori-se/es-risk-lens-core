@@ -82,9 +82,9 @@ const ifcWorkbookChecks = freeze(ifcMeMatrixDiagnostics.map(diagnostic => ({
   id: `ifc_ps_2012:${diagnostic.diagnostic_id}`, topic: topicForIfc[diagnostic.performance_standard] || "assessment",
   standard: diagnostic.performance_standard, clause: diagnostic.paragraph ? `paragraph ${diagnostic.paragraph}` : diagnostic.section,
   title: `${diagnostic.performance_standard} · ${diagnostic.section || diagnostic.diagnostic_id}`,
-  prompt: diagnostic.audit_question, evidence: ["Identify dated project evidence and a precise source locator; verify the workbook's clause mapping."],
+  prompt: diagnostic.audit_question, evidence: ["Identify dated project evidence and a precise source locator; verify the policy-source clause mapping."],
   sourceIds: [`ifc2012_ps${diagnostic.performance_standard.slice(2)}`], workbook: {name: diagnostic.source_workbook, sheet: diagnostic.source_sheet, row: diagnostic.source_row},
-  coverage: "Existing workbook diagnostic; clause mapping has not been revalidated."
+  coverage: "Policy assessment inquiry; source-clause mapping has not been revalidated."
 })));
 
 export function getAuditChecks(frameworkId, checkSet = "curated") {
@@ -106,7 +106,7 @@ export function getFrameworkCoverage(frameworkId, checkSet = "curated") {
   const meaning = {curated: "Sourced starter review prompts; these are an incomplete screening collection, not original institutional requirement wording.",
     detailed: "Extracted sentence units include headings, context, definitions and footnotes. Interpretation remains unreviewed; sentence counts are not counts of atomic obligations.",
     diagnostic: "Conceptual groups of unreviewed source candidates. A group conclusion does not assess its individual members or establish cross-framework equivalence.",
-    workbook: "Existing IFC M&E workbook diagnostics. Their clause mappings have not been revalidated; these questions are not a complete authoritative requirement library."}[checkSet];
+    workbook: "IFC PS2012 policy evaluation framework. Its source-clause mappings have not been revalidated; these inquiries are not a complete authoritative requirement library."}[checkSet];
   const warnings = [...new Set([framework.coverage, ...(sourceCoverage.scopeWarnings || []), ...(sourceCoverage.sources || []).flatMap(source => source.warnings || []),
     ...(!supported ? ["This assessment collection has no prepared corpus for the selected framework edition."] : []),
     ...(["detailed", "diagnostic"].includes(checkSet) && !loaded ? ["Published extraction metadata does not prove that a private source pack is installed or loaded in this workspace."] : []),
@@ -172,7 +172,7 @@ function requirementContext(framework, check, checkSet, pack) {
 export const auditCheckSets = frameworkId => [{id: "curated", label: "Sourced starter checks", count: getAuditChecks(frameworkId).length},
   ...(getRequirementManifest(frameworkId) ? [{id: "detailed", label: "Detailed source statements (unreviewed)", count: getRequirementManifest(frameworkId).counts.recordCount},
     {id: "diagnostic", label: "Conceptual groups of candidate duties", count: getAuditChecks(frameworkId, "diagnostic").length || "local library"}] : []),
-  ...(frameworkId === "ifc_ps_2012" ? [{id: "workbook", label: "Existing IFC M&E workbook diagnostics", count: ifcMeMatrixMetadata.diagnostic_count}] : [])];
+  ...(frameworkId === "ifc_ps_2012" ? [{id: "workbook", label: "IFC PS2012 evaluation framework", count: ifcMeMatrixMetadata.diagnostic_count}] : [])];
 
 const csvCell = value => {
   const text = String(value ?? "");

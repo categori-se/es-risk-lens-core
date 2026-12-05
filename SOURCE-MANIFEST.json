@@ -2,10 +2,10 @@
   "format": "risk-lens-public-source",
   "schemaVersion": 1,
   "package": "@categori/es-risk-lens-core",
-  "version": "0.2.0-preview.2",
+  "version": "0.2.0-preview.3",
   "status": "source-preview",
   "license": "Apache-2.0",
-  "publicationAuthorization": "Owner requested updating the corresponding Risk Lens GitHub repositories on 4 December 2026.",
+  "publicationAuthorization": "User-authorized corresponding GitHub software update; policy terminology and provenance presentation only. Institutional/project datasets and four maintained policy models remain excluded.",
   "dataBoundary": {
     "freshDeploymentsStartEmpty": true,
     "hostedAndDemonstrationDatasetsBundled": false,
@@ -14,7 +14,7 @@
     "credentialsAndHostedBindingsBundled": false,
     "testFixtures": "Fabricated technical fixtures only; no professional or model-quality acceptance claimed."
   },
-  "sourceTreeSha256": "10a73ad523513aa3e33e5e4848e04d88cf3a9b03d57b7a3d34e0e877d0dbe94d",
+  "sourceTreeSha256": "b4a8a9366254e108354a645bc4da9086f90e4035be02cde552f48a42fa50d47a",
   "files": [
     {
       "path": "ACKNOWLEDGEMENTS.md",
@@ -69,12 +69,12 @@
     {
       "path": "package-lock.json",
       "bytes": 116425,
-      "sha256": "1ab191c41998d3204d57920f921687465dfcc4673f5f8658d6d4dbc45ff34895"
+      "sha256": "619d6bc8e43f248b532bb08095d8a442f8a10f34de08040522ac1edb588c8074"
     },
     {
       "path": "package.json",
       "bytes": 1333,
-      "sha256": "a1e3f8d86008cc06571abc334ebf301cfa48d99dfc8fb27fb2a1fcfd753ae8f8"
+      "sha256": "253b616e1114b5f5f540870e2d31ef7de3e3ec4e182e07bb6a5ef3c41386ad54"
     },
     {
       "path": "schemas/account-policy.schema.json",
@@ -1018,8 +1018,8 @@
     },
     {
       "path": "src/lib/framework-register.js",
-      "bytes": 17686,
-      "sha256": "d5e4a015bdcbcc510e9fa1dd73ef838c930107a4975604b0cdeb7c66a1580c63"
+      "bytes": 17693,
+      "sha256": "dac10399eb8c29e6f2cda4a3093d258f31da6e482f1c0fb6f5e5540b99080158"
     },
     {
       "path": "src/lib/geojson-editing.js",
@@ -1163,8 +1163,8 @@
     },
     {
       "path": "src/lib/professional-workflows.js",
-      "bytes": 33534,
-      "sha256": "474d98d7660c5b380752471fb5cd391e2a4916cbdf9ea64b42fdbe3b09264416"
+      "bytes": 33573,
+      "sha256": "3e10b77b79169af04b3b0dc5df9a85b2888c0f5d78c36a5ae8331c92a727b8de"
     },
     {
       "path": "src/lib/project-consolidation.js",
@@ -1439,7 +1439,7 @@
     {
       "path": "third-party/npm-dependency-inventory.json",
       "bytes": 166941,
-      "sha256": "ddf2ca4305d7a15771b39ab0a1c61545bcb69db8fc5d1aa53fb11ddf276ebaa1"
+      "sha256": "31f226d2cd1d15b478729f4803a95177095cf229e3441ad38c2e24a1d0138b63"
     },
     {
       "path": "third-party/shared-components.json",
