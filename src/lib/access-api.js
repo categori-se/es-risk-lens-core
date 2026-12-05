@@ -323,9 +323,15 @@ export function createEsiaApiClient({baseUrl = "", origin = globalThis.location?
     recoveryContext,
     session: async (options = {}) => completeSession(await request("/api/session-context", options), options),
     bootstrap: (options = {}) => request("/api/session-context?mode=bootstrap", options),
-    projectDirectoryPage: ({limit = 40, after} = {}, options = {}) => {
+    projectDirectorySummary:({preferred=[],accountId}={},options={})=>{
+      if(!Array.isArray(preferred)||preferred.length>5||new Set(preferred).size!==preferred.length||preferred.some(value=>typeof value!=='string'||!/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,191}$/.test(value)||value.includes('..')))throw new EsiaApiError(0,'Choose at most five native project preferences.');
+      if(accountId!==undefined&&(typeof accountId!=='string'||!/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,191}$/.test(accountId)||accountId.includes('..')))throw new EsiaApiError(0,'Choose one current account.');
+      return request('/api/projects?'+new URLSearchParams({mode:'summary',...(accountId?{account_id:accountId}:{}),...(preferred.length?{preferred:preferred.join(',')}:{})}),options);
+    },
+    projectDirectoryPage: ({limit = 40, after, accountId} = {}, options = {}) => {
       if (!Number.isSafeInteger(limit) || limit < 1 || limit > 100 || after !== undefined && (typeof after !== "string" || !/^[A-Za-z0-9_-]{1,4096}$/.test(after))) throw new EsiaApiError(0, "Choose a bounded current project directory page.");
-      return request(`/api/projects?${new URLSearchParams({limit: String(limit), ...(after ? {after} : {})})}`, options);
+      if(accountId!==undefined&&(typeof accountId!=='string'||!/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,191}$/.test(accountId)||accountId.includes('..')))throw new EsiaApiError(0,'Choose one current account.');
+      return request(`/api/projects?${new URLSearchParams({limit: String(limit), ...(after ? {after} : {}),...(accountId?{account_id:accountId}:{})})}`, options);
     },
     sharedProjectBySlug:(slug,options={})=>{if(typeof slug!=='string'||!/^[a-z0-9][a-z0-9-]{0,119}$/.test(slug))throw new EsiaApiError(0,'Choose one readable shared-project address.');return request(`/api/project-groups/${encodeURIComponent(slug)}`,options);},
     projectBySlug:(accountId,slug,options={})=>request(`/api/accounts/${encodeURIComponent(accountId)}/projects/by-slug/${encodeURIComponent(slug)}`,options),

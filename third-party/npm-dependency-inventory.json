@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "package": "@categori/es-risk-lens-core",
-  "version": "0.2.0-preview.5",
-  "lockCanonicalSha256": "1130d9a6565942ecd553b08d3d665941799207863347fa43cdcf7218cb93915d",
+  "version": "0.2.0-preview.6",
+  "lockCanonicalSha256": "c15ed2194c768501c6285b96069fe5ce8fce69c7d388383cbe24388ac6282ae8",
   "lockDigestContract": "json-pretty-2-lf-v1",
   "scope": "Selected locked production dependencies; original package notices retain their terms.",
   "packages": [
